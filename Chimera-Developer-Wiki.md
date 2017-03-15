@@ -1,5 +1,3 @@
-# Chimera Developer Wiki
-
 Welcome to the Chimera developer wiki! Here you will find everything you need to contribute to the Chimera project.
 
 - You can try out the Chimera Case Engine at [https://bpt-lab.org/ChimeraDev](https://bpt-lab.org/ChimeraDev)
