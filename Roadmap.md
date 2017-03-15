@@ -18,6 +18,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 * **Features**
   * the new PlanUI!
   * use a persistence framework
+  * clean, up-to-date documentation in one place
 * **Metrics**
   * usability test of the new UI
   * database package removed
