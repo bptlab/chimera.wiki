@@ -1,4 +1,5 @@
 # Releases
+The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://www.romanpichler.com/blog/goal-oriented-agile-product-roadmap/).
 
 ## Release 1.2 on 17.03.2017
 * **Goals**
@@ -7,6 +8,19 @@
 * **Features**
   * features developed in the BP are checked and work (again)
   * refactoring
+* **Metrics**
+    How can we measure if goals are reached? 
+
+## Release 1.3 at end of April
+* **Goals**
+  * have a more usable UI to ease the task for the BA seminar working with Chimera
+  * make Chimera faster by using a persistence framework
+* **Features**
+  * the new PlanUI!
+  * use a persistence framework
+* **Metrics**
+  * usability test of the new UI
+  * database package removed
 
 ## Future (wild ideas)
 * Deployment to a cloud environment, e.g. OpenStack, using Docker (Bosch)
