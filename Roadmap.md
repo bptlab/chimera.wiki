@@ -1,3 +1,13 @@
+# Releases
+
+## Release 1.2 on 17.03.2017
+* **Goals**
+  * provide stable starting point for Hiwis and Chimera AG
+  * reduce technical debt
+* **Features**
+  * features developed in the BP are checked and work (again)
+  * refactoring
+
 ## Future (wild ideas)
 * Deployment to a cloud environment, e.g. OpenStack, using Docker (Bosch)
         related to scalability concerns
