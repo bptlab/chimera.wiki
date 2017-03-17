@@ -18,7 +18,7 @@ The project is structured into eight modules.
 
 #### Overview:
 
-<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png" alt="architecture" width="60%">
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png" alt="architecture" width="80%">
 
 For REST documentation see:
 [Swagger](https://bpt-lab.org/ChimeraDev/swagger/)
@@ -53,7 +53,8 @@ flow logic and the data model of the scenario. The control flow model is
 shown in this figure: 
 - controlflow model:
 <!-- [[https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png|alt=control flow]] -->
-<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/controlflow_model_new.png" alt="control flow model" width="50%">
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/controlflow_model_new.png" alt="control flow model" width="60%">
+
 Nodes represent tables in database.
 
 The container for the control flow model are fragments. The original xml
@@ -62,7 +63,7 @@ display the fragments. As one can see the central class of a
 fragment is the `controlnode`. Controlnodes are connected to each other
 via the `controlflow` table. If the control node is an activity and
 can have a boundary event,it is saved in the `boundaryeventref` table.
-%BR% Automatically executed control nodes need additional information.
+Automatically executed control nodes need additional information.
 This information is stored in the `event` or `timerevent` table. Any
 other special tasks (e.g. WebServiceTasks) are saved as tasks with
 special types in the ` controlnode ` table. If the control node can
@@ -70,7 +71,6 @@ automatically write data, it also has pathmappings associated with it
 defining how to set the data appropriately.
 * data model:
 <img src="https://github.com/bptlab/chimera/blob/gh-pages/img/datamodel_new.png" alt="control flow model" width="60%">
-
 
 Nodes represent tables in database.
 
@@ -109,9 +109,9 @@ other parts of the logic are contained in five submodules.
 -   flowbehaviors
 -   rest
 
-##### controlnodes/executionbehaviors/flowbehaviors {#controlnodes/executionbehaviors/flowbehaviors}
+##### controlnodes/executionbehaviors/flowbehaviors
 
-<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/jcore_structure.png" alt="structure of the core" width="60%">
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/jcore_structure.png" alt="structure of the core" width="100%">
 
 The central building block of the control flow are control nodes. They
 contain events, activies and states. Every control node supports the
