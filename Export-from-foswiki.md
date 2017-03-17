@@ -52,8 +52,8 @@ After the deserialization the jcomparser saves the model into control
 flow logic and the data model of the scenario. The control flow model is
 shown in this figure: 
 - controlflow model:
-![controlflow\_model\_new.png](%ATTACHURLPATH%/controlflow_model_new.png){width="524"
-height="205"}
+<!-- [[https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png|alt=control flow]] -->
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png" alt="control flow model" width="400">
 
 Nodes represent tables in database.
 
