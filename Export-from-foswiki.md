@@ -18,7 +18,7 @@ The project is structured into eight modules.
 
 #### Overview:
 
-![chimera\_backend\_overview.png](%ATTACHURLPATH%/chimera%20_backend_overview.png)
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png" alt="architecture" width="60%">
 
 For REST documentation see:
 [Swagger](https://bpt-lab.org/ChimeraDev/swagger/)
@@ -53,8 +53,7 @@ flow logic and the data model of the scenario. The control flow model is
 shown in this figure: 
 - controlflow model:
 <!-- [[https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png|alt=control flow]] -->
-<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/chimera%20_backend_overview.png" alt="control flow model" width="400">
-
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/controlflow_model_new.png" alt="control flow model" width="50%">
 Nodes represent tables in database.
 
 The container for the control flow model are fragments. The original xml
@@ -70,7 +69,8 @@ special types in the ` controlnode ` table. If the control node can
 automatically write data, it also has pathmappings associated with it
 defining how to set the data appropriately.
 * data model:
-![datamodel\_new.png](%ATTACHURLPATH%/datamodel_new.png)
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/datamodel_new.png" alt="control flow model" width="60%">
+
 
 Nodes represent tables in database.
 
@@ -111,8 +111,8 @@ other parts of the logic are contained in five submodules.
 
 ##### controlnodes/executionbehaviors/flowbehaviors {#controlnodes/executionbehaviors/flowbehaviors}
 
-\* controlnodes/executionbehaviors/flowbehaviors:\
-![jcore\_structure.png](%ATTACHURLPATH%/jcore_structure.png){width="}
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/jcore_structure.png" alt="structure of the core" width="60%">
+
 The central building block of the control flow are control nodes. They
 contain events, activies and states. Every control node supports the
 transitions *begin*, *controlflowenable*, *terminate* and *skip*.
@@ -131,16 +131,18 @@ new cases** or are **embedded in the controlflow** . All external events
 are collected using a
 [Unicorn](https://bpt.hpi.uni-potsdam.de/UNICORN/WebHome) instance. This
 allows to specify event queries in the
-[Esper](http://www.espertech.com/esper/) query language. %BR% Every
+[Esper](http://www.espertech.com/esper/) query language. Every
 event has have a specific type, defining the possible values. Those
 event types have to be modeled along the rest of the data model. Event
 types and start queries are registered after a new model has been send
 to the jcomparser. The other events are registered as soon as the
-*begin* transition was triggered. \* event registration:\
-![sequence.png](%ATTACHURLPATH%/sequence.png){width="600" height="350"}
+*begin* transition was triggered. 
+
+* event registration:\
+<img src="https://github.com/bptlab/chimera/blob/gh-pages/img/sequence.png" alt="control flow model" width="60%">
 The subscription mechanism is performed by the `eventdispatcher` class.
 When registering an event in Unicorn, a callback path
-(/api/eventdispatcher/scenario/&lt;scenarioId&gt;/instance/&lt;scenarioInstanceId&gt;/events/&lt;eventId&gt;)
+`/api/eventdispatcher/scenario/&lt;scenarioId&gt;/instance/<scenarioInstanceId>/events/<eventId>`
 is send with the request, on which Chimera will be notified if the
 respective event is triggered. For further reference see [Extending a
 Case Management Execution Engine to integrate Event
@@ -149,8 +151,7 @@ Processing](https://bpt.hpi.uni-potsdam.de/foswiki/pub/Chimera/CMPublications/Ba
 ##### rest {#jcore/rest}
 
 The REST interface is created using [Jersey](https://jersey.java.net/).
-For the complete specification please refer to the Swagger docu at
-=\[\[http://localhost:8080/Chimera/swagger\]\[/Chimera/swagger\]\]=.
+For the complete specification please refer to the Swagger documentation.
 Before a request is handled by the REST interface, it is filtered by the
 `AuthorizationRequestFilter` to check whether the passed ids are
 correct.
@@ -360,5 +361,5 @@ view folder. Controller have their files stored in scripts/controllers.
 The service factory is implicitly included in the controller files. The
 API is located in the Chimera backend which is contacted by the
 controller. Editable xmls for models (created with draw.io):\
-[Controlflow Model](%ATTACHURLPATH%/controlflow_model.xml)\
-[Data Model](%ATTACHURLPATH%/data_model.xml)\
+[Controlflow Model](https://github.com/bptlab/chimera/blob/gh-pages/files/controlflow_model.xml)\
+[Data Model](https://github.com/bptlab/chimera/blob/gh-pages/files/data_model.xml)\
