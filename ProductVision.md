@@ -14,3 +14,10 @@ It aims to be
 ## Target Group
 * Students and Teachers who want to learn about BPM or Case Management
 * Researchers in the field of BPM or Case Management
+
+## Short-term goals
+* Test exercises can be solved using Chimera
+* "How to" description and small video clips are added
+* Small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc.
+* One complex case model is described integrating all features, if possible
+* Extension possibilities are discussed, but only one event/task should be implemented using BPMN extension behavior
