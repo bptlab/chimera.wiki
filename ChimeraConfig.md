@@ -1,0 +1,6 @@
+Chimera is **configured by properties** in the file `config.properties` in the main folder. This file is copied by maven from `src/main/resources/config_template.properties` if it does not exist in the main folder. While copying, maven also applies _filtering_, i.e. it replaces variables, e.g. `${db.schema}` by their values, which are either provided as command line parameter to maven (`-Ddb.schema=chimeradb`) or default values taken from the pom.xml.
+
+`log4j.properties` contains the **logging properties**, i.e. to what file the logs should be written, and what and how log entries are displayed. Per default Chimera logs to `chimera.log` in the tomcat logs directory (e.g. `/usr/local/apache-tomcat-7.0.XX/logs`).
+
+The **database schema** is defined by the files `src/main/resources/JEngineV2_schema.sql` resp. `src/main/resources/JEngineV2_schema_jenkins.sql`. If there is an updated `schema.version` property in the pom.xml the database schema is dropped and created by one of the files.
+**TODO: Difference between those two sql files**
