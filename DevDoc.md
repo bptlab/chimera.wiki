@@ -47,8 +47,12 @@ Provides algorithms and methods to analyze the case execution, as well as a REST
 #### de.hpi.bpt.chimera.jconfiguration
 This package provides a REST interface for configuring E-Mail-Tasks (email address and message body).
 
-## Event-Integration
+### Frontend
+Cases are executed via the frontend which shows an overview of enabled and running tasks.
+It is based on AngularJS. 
 
+## Event-Integration
+**TODO**
 
 ## Database 
 
