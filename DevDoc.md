@@ -7,7 +7,7 @@
 
 * [[How to configure Chimera| ChimeraConfig]]
 
-## Code Overview
+## Architecture / Code Overview
 
 The backend code is structured in the following packages
 
