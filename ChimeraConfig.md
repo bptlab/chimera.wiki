@@ -1,4 +1,6 @@
 Chimera is **configured by properties** in the file `config.properties` in the main folder. Most importantly it specifies the credentials for your database. This file is copied by maven from `src/main/resources/config_template.properties` if it does not exist in the main folder. While copying, maven also applies _filtering_, i.e. it replaces variables, e.g. `${db.schema}` by their values, which are either provided as command line parameter to maven (`-Ddb.schema=chimeradb`) or default values taken from the pom.xml.
+Configuration happens during build time: the (adapted) config file is packaged into the war file. Therefore, a changed configuration requires to re-built and re-deploy the Chimera engine.
+
 
 The following example builds Chimera and configures it with the default values. In most cases, just the username and password need to be provided.
 
