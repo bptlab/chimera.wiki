@@ -1,17 +1,9 @@
 # Releases
 The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://www.romanpichler.com/blog/goal-oriented-agile-product-roadmap/).
 
-## Release 1.2 on 17.03.2017
-* **Goals**
-  * provide stable starting point for Hiwis and Chimera AG
-  * reduce technical debt
-* **Features**
-  * features developed in the BP are checked and work (again)
-  * refactoring
-* **Metrics**
-    How can we measure if goals are reached? 
+## Currently working on
 
-## Release 1.3 at end of April
+### Release 1.3 at end of April
 * **Goals**
   * have a more usable UI to ease the task for the BA seminar working with Chimera
   * make Chimera faster by using a persistence framework
@@ -52,3 +44,15 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
         modeling of list attributes
         form generation for list attributes
         expressions over list attributes
+
+## Archive of last releases
+
+### Release 1.2 on 17.03.2017
+* **Goals**
+  * provide stable starting point for Hiwis and Chimera AG
+  * reduce technical debt
+* **Features**
+  * features developed in the BP are checked and work (again)
+  * refactoring
+* **Metrics**
+    How can we measure if goals are reached? 
