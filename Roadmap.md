@@ -5,12 +5,14 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ### Release 1.3 at end of April
 * **Goals**
-  * have a more usable UI to ease the task for the BA seminar working with Chimera
-  * make Chimera faster by using a persistence framework
+  * easier development of Chimera
+  * better usability
+  * make execution of cases faster
 * **Features**
-  * the new PlanUI!
+  * slightly adapted UI 
   * use a persistence framework
   * clean, up-to-date documentation in one place
+  * demo cases for main features
 * **Metrics**
   * usability test of the new UI
   * database package removed
