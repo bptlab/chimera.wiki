@@ -10,7 +10,7 @@
 - Create class diagram of the planned domain model
 - Starting with the classes in `de.hpi.bpt.chimera.jcomparser.[jaxb|saving|json]` add missing classes
 - move classes of the domain model to new package `de.hpi.bpt.chimera.model`
-- add parser classes for data model, fragment and case model
+- add parser classes for data model, fragment and case model in package `de.hpi.bpt.chimera.model.parser`
 - during parsing create `CaseModel` object
 - keep saving to database as it is for now!
 
