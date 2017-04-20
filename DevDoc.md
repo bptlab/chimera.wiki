@@ -52,7 +52,7 @@ Cases are executed via the frontend which shows an overview of enabled and runni
 It is based on AngularJS. 
 
 ## To-be Architecture
-Here we describe the target architecture of Chimera after the [[ongoing refactoring effort|RefactoringPlan]].
+Here we describe the target architecture of Chimera after the [[ongoing refactoring effort|Refactoring-Plan]].
 <img src="img/coarse_architecture_to-be.png" />
 
 
