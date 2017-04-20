@@ -9,6 +9,10 @@
 
 ## Architecture / Code Overview
 
+[[img/coarse_architecture_to-be.png]]
+<img src="img/coarse_architecture_to-be.png" width="48" />
+### To-be Architecture
+
 The backend code is structured in the following packages
 
 #### de.hpi.bpt.chimera.jcomparser 
