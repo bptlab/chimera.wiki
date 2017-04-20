@@ -9,9 +9,8 @@
 
 ## Architecture / Code Overview
 
-[[img/coarse_architecture_to-be.png]]
-<img src="img/coarse_architecture_to-be.png" width="48" />
 ### To-be Architecture
+[[img/coarse_architecture_to-be.png]]
 
 The backend code is structured in the following packages
 
