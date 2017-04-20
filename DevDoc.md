@@ -53,7 +53,8 @@ It is based on AngularJS.
 
 ## To-be Architecture
 Here we describe the target architecture of Chimera after the [[ongoing refactoring effort|Refactoring-Plan]].
-<img src="img/coarse_architecture_small.png" />
+
+[[img/coarse_architecture.png]]
 
 
 ## Event-Integration
