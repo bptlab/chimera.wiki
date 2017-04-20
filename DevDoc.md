@@ -9,9 +9,6 @@
 
 ## Architecture / Code Overview
 
-### To-be Architecture
-[[img/coarse_architecture_to-be.png]]
-
 The backend code is structured in the following packages
 
 #### de.hpi.bpt.chimera.jcomparser 
@@ -53,6 +50,11 @@ This package provides a REST interface for configuring E-Mail-Tasks (email addre
 ### Frontend
 Cases are executed via the frontend which shows an overview of enabled and running tasks.
 It is based on AngularJS. 
+
+## To-be Architecture
+Here we describe the target architecture of Chimera after the [[ongoing refactoring effort|RefactoringPlan]].
+<img src="img/coarse_architecture_to-be.png" />
+
 
 ## Event-Integration
 **TODO**
