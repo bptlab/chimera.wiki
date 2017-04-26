@@ -6,6 +6,15 @@ To ensure a uniform code style, developers have to observe certain style convent
 
 ## Development Process
 
-* [[How to work with branches and merge requests|BranchPolicy]]
-* [[How to release a new version| ReleaseHowto]] 
+### Working with branches
+**Todo: harmonize this with github's pull requests**
+* Main development branch is dev
+* For larger issues feature branches should be created
+* Rebase your feature branch often to avoid that it "drifts apart"
+* Merge feature branches into dev with --no-ff option to git
+* Write understandable commit messages (during interactive rebasing of your feature branch)
 
+### Releasing a new Version
+
+* Increase the version number in pom.xml
+* Merge dev into master
