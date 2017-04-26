@@ -1,8 +1,3 @@
-## Development Process
-
-* [[How to work with branches and merge requests|BranchPolicy]]
-* [[How to release a new version| ReleaseHowto]] 
-
 ## Configuration
 
 * [[How to configure Chimera| ChimeraConfig]]
