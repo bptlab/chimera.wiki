@@ -1,10 +1,10 @@
 Chimera is **configured by properties** in the file `config.properties` in the main folder. Most importantly it specifies the credentials for your database. This file is copied by maven from `src/main/resources/config_template.properties` if it does not exist in the main folder. While copying, maven also applies _filtering_, i.e. it replaces variables, e.g. `${db.schema}` by their values, which are either provided as command line parameter to maven (`-Ddb.schema=chimeradb`) or default values taken from the pom.xml.
-Configuration happens during build time: the (adapted) config file is packaged into the war file. Therefore, a changed configuration requires to re-built and re-deploy the Chimera engine.
+**Configuration happens during build time: the (adapted) config file is packaged into the war file. Therefore, a changed configuration requires to re-built and re-deploy the Chimera engine.**
 
 
 The following example builds Chimera and configures it with the default values. In most cases, just the username and password need to be provided.
 
-    mvn install -Ddb.schema=JEngineV2 -Ddb.user=chimera -Ddb.password=bp2015 -Ddb.url=jdbc:mysql://localhost:3306/JEngineV2
+    mvn install -Ddb.user=chimera -Ddb.password=bp2015 -Ddb.schema=chimeradb -Ddb.url=jdbc:mysql://localhost:3306/chimeradb -Ddb.test.schema=chimeradb_test -Ddb.test.url=jdbc:mysql://localhost:3306/chimeradb_test
 
 `log4j.properties` contains the **logging properties**, i.e. to what file the logs should be written, and what and how log entries are displayed. Per default Chimera logs to `chimera.log` in the tomcat logs directory (e.g. `/usr/local/apache-tomcat-7.0.XX/logs`).
 
