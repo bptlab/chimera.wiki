@@ -18,3 +18,4 @@ To ensure a uniform code style, developers have to observe certain style convent
 
 * Increase the version number in pom.xml
 * Merge dev into master
+* Tag the commit `git tag -a v1.X.Y -m "Release 1.X.Y"`
