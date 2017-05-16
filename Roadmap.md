@@ -17,6 +17,32 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
   * usability test of the new UI
   * database package removed
 
+### Release 1.4
+
+
+## Next major version 2.0
+
+* Test usability of Chimera, and understandability of fCM
+* monitoring and visualization of the case state
+* new UI
+* support receiving (and sending) of messages / mails / RSS feeds, maybe implement in Unicorn and forward event?
+
+## Mid-term goals
+* Events change / update data objects (continuous event streams)
+* simulation: load profiles, bottlenecks, testing of cases, ...
+* generate an useful event log when executing cases (preliminary work exists), export, process mining?
+* inter-model consistency: between OLC and fragment models (conformance + coverage), fragment models and domain models
+* possible continuations from the current case state (preview of next steps)
+* which activities will no longer be possible if I perform an activity => visualize, checking via data states
+    * see model visualization story in backend
+    * visualize waiting for events
+* Support for binding: When multiple data objects are available that satisfy the data preconditions of an activity the user has to select a binding. The worklist could display multiple bindings: review paper (Peter's paper), review paper (Mary's paper), etc.
+* Default values for case instantiation (or starting with event data)
+* Multiple Data objects
+    * modeling of list attributes
+    * form generation for list attributes
+    * expressions over list attributes
+
 ## Future (wild ideas)
 * Deployment to a cloud environment, e.g. OpenStack, using Docker (Bosch)
         related to scalability concerns
@@ -25,27 +51,6 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 * more BPMN events (parallel, multiple, ...)
 * Business features: Create files, manipulate databases, integrate with other applications
 * mobile app to enact cases
-
-## Mid-term goals
-* Events change / update data objects (continuous event streams)
-* support receiving (and sending) of messages / mails / RSS feeds, maybe implement in Unicorn and forward event?
-* simulation: load profiles, bottlenecks, testing of cases, ...
-* generate an useful event log when executing cases (preliminary work exists), export, process mining?
-* inter-model consistency: between OLC and fragment models (conformance + coverage), fragment models and domain models
-* possible continuations from the current case state (preview of next steps)
-* which activities will no longer be possible if I perform an activity => visualize, checking via data states
-        see model visualization story in backend
-        visualize waiting for events
-* Support for binding
-    When multiple data objects are available that satisfy the data preconditions of an activity the user has to select a binding
-    The worklist could display multiple bindings: review paper (Peter's paper), review paper (Mary's paper), etc.
-* Default values for case instantiation (or starting with event data)
-* Multiple Data objects
-        activities can create new data objects
-        bindings: select DO an activity works on
-        modeling of list attributes
-        form generation for list attributes
-        expressions over list attributes
 
 ## Archive of last releases
 
