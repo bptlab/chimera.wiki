@@ -14,16 +14,10 @@ It aims to be
 * (Supports all the basic functionalities of a process engine and also case management)
 
 ## Target Group
+Main users in the short term will be the group members of the [BPT group at HPI](https://bpt.hpi.uni-potsdam.de). We plan to use Chimera for some exercises in the POIS lecture in the winter term 2017.
 * Students and Teachers
     * want to learn about BPM or Case Management
-    * want to ask / solve exercises, e.g. for POIS lecture
+    * want to ask / solve exercises
 * Researchers in the field of BPM or Case Management
     * want to quickly test out new approaches
     * want to evaluate their approaches
-
-## Short-term goals
-* Usecases for Chimera case engine derived from POIS exercises (which one can be solved using Chimera)
-* "How to" description and small video clips are added
-* Small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc.
-* One complex case model is described integrating all features, if possible
-* Extension possibilities are discussed, but only one event/task should be implemented using BPMN extension behavior
