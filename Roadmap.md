@@ -19,6 +19,11 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ### Release 1.4
 
+* Usecases for Chimera case engine derived from POIS exercises (which one can be solved using Chimera)
+* "How to" description and small video clips are added
+* Small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc.
+* One complex case model is described integrating all features, if possible
+* Extension possibilities are discussed, but only one event/task should be implemented using BPMN extension behavior
 
 ## Next major version 2.0
 
