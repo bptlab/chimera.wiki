@@ -13,11 +13,15 @@ It aims to be
 * Usage of process variables, e.g. for data-based gateways or in the URL of a webservice task
 
 ## Target Group
-* Students and Teachers who want to learn about BPM or Case Management
+* Students and Teachers
+    * want to learn about BPM or Case Management
+    * want to ask / solve exercises, e.g. for POIS lecture
 * Researchers in the field of BPM or Case Management
+    * want to quickly test out new approaches
+    * want to evaluate their approaches
 
 ## Short-term goals
-* Test exercises can be solved using Chimera
+* Usecases for Chimera case engine derived from POIS exercises (which one can be solved using Chimera)
 * "How to" description and small video clips are added
 * Small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc.
 * One complex case model is described integrating all features, if possible
