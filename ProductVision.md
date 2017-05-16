@@ -6,11 +6,12 @@ It aims to be
 - stable, well-documented open source software
 
 ## Main Features
+* Execution of case models
 * Integrated with the [Unicorn Event Platform](https://github.com/bptlab/Unicorn) such that Chimera can subscribe to event notifications and react to them, e.g. by starting new cases, aborting running tasks, decide event-based gateways
-* Supports all the basic functionalities of a process engine and also case management
 * RESTful API allows to decouple the UI (frontend) from the engine (backend)
 * Webservice tasks: call a RESTful webservice from a task and store the results received as JSON into data objects
 * Usage of process variables, e.g. for data-based gateways or in the URL of a webservice task
+* (Supports all the basic functionalities of a process engine and also case management)
 
 ## Target Group
 * Students and Teachers
