@@ -3,7 +3,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ## Currently working on
 
-### Release 1.3 at end of April
+### Release 1.3 at ~end of April~
 * **Goals**
   * easier development of Chimera
   * better usability
