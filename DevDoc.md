@@ -4,7 +4,7 @@
 
 ## Architecture / Code Overview
 
-The backend code is structured in the following packages
+This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code.
 
 #### de.hpi.bpt.chimera.jcomparser 
 Responsible for de-serializing case models sent from Gryphon case modeler and saving them into the database. Case models are specified using JSON, containing XML strings to represent fragments. For the exact specification of the input format, see the [Gryphon developer documentation](https://bpt.hpi.uni-potsdam.de/Gryphon/DeveloperDocumentation).
@@ -22,6 +22,13 @@ Responsible for de-serializing case models sent from Gryphon case modeler and sa
 This package handles the execution of cases.
 
 * package `de.hpi.bpt.chimera.jcore.rest` defines the REST interface (created with [Jersey](https://jersey.java.net/)). The REST interface is documented with swagger. An interactive documentation is available at in the deployed system at https://bpt-lab.org/ChimeraDev/swagger.
+
+* package `de.hpi.bpt.chimera.jcore.controlnodes` defines classes for the runtime representation of model elements, e.g. gateway, activity, or intermediate event. It provides the `ControlNodeFactory` that creates new control nodes.
+`ActivityInstance` represents an activity at runtime.
+
+* package `de.hpi.bpt.chimera.jcore.flowbehaviors` defines classes for the control flow behavior of model elements at runtime. It defines for example a `ParallelGatewaySplitBehavior` used by AND gateways that enables all following control nodes.
+
+* package `de.hpi.bpt.chimera.jcore.executionbehaviors` analogously defines the execution behavior of model elements.
 
 * package `de.hpi.bpt.chimera.jcore.data` contains logic for managing data objects during the case execution. It creates and locks data objects and checks the termination condition.
 
