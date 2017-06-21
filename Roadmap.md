@@ -5,7 +5,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ### Release 1.3 at ~end of April~
 * **Goals**
-  * easier development of Chimera
+  * easier development of Chimera by [refactoring the codebase](https://github.com/bptlab/chimera/wiki/Refactoring-Plan)
   * better usability
   * make execution of cases faster
 * **Features**
