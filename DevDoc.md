@@ -19,7 +19,7 @@ Responsible for de-serializing case models sent from Gryphon case modeler and sa
     * Validating that activities only perform such data object transitions that are conformant with the object lifecycle (OLC)
 
 #### de.hpi.bpt.chimera.jcore
-This package handles the execution of cases.
+This package handles the execution of cases. More information can be found on a separate page [[ExecutingCases]].
 
 * package `de.hpi.bpt.chimera.jcore.rest` defines the REST interface (created with [Jersey](https://jersey.java.net/)). The REST interface is documented with swagger. An interactive documentation is available at in the deployed system at https://bpt-lab.org/ChimeraDev/swagger.
 
