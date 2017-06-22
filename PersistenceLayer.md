@@ -1,1 +1,0 @@
-The domain model of Chimera is persisted using the Eclipselink JPA framework.

@@ -1,0 +1,1 @@
+The persistence layer is responsible to store the domain model objects, i.e. case models, cases, and their respective members (fragments, nodes, ...), in the database. To this end we use the [EclipseLink](http://www.eclipse.org/eclipselink/) JPA framework.
