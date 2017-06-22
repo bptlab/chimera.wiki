@@ -34,8 +34,10 @@ This package handles the execution of cases. More information can be found on a 
 
 * package `de.hpi.bpt.chimera.jcore.eventhandling` implements the integration with the event handling platform [Unicorn](https://github.com/bptlab/unicorn). See section Event Integration.
 
-#### de.hpi.bpt.chimera.database 
-The database module contains the access layer to the database. All data access objects inherit from the DbObject, which provides methods for executing SQL queries via and also provides a mapping between relational data and Java data structures/types. The `ConnectionWrapper` class provides the connection to the MySQL database. It is also responsible for reloading the schema if there is a new version available (which needs to be configured in the pom.xml). 
+#### de.hpi.bpt.chimera.database (UNDER REFACTORING)
+
+**The persistence layer of the Chimera engine is being refactored at the moment to use JPA, see [[ information about the new persistence layer | Domain-Model]]**.
+The database module contains the access layer to the database. All data access objects inherit from the DbObject, which provides methods for executing SQL queries via and also provides a mapping between relational data and Java data structures/types. The `ConnectionWrapper` class provides the connection to the MySQL database. It is also responsible for reloading the schema if it changed (schemaversion variable configured in the pom.xml). 
 
 #### de.hpi.bpt.chimera.history
 Provides classes and a REST interface for logging and retrieving the steps of the case execution. Chimera logs a)     state changes of activity instances, b) state changes of events, c) state changes of data objects, and d) value changes of data attributes. The log can be exported in XES data format.
