@@ -36,7 +36,7 @@ This package handles the execution of cases. More information can be found on a 
 
 #### de.hpi.bpt.chimera.database (UNDER REFACTORING)
 
-**The persistence layer of the Chimera engine is being refactored at the moment to use JPA, see [[ information about the new persistence layer | Domain-Model]]**.
+**The persistence layer of the Chimera engine is being refactored at the moment to use JPA, see [[ information about the new persistence layer | Persistence-Layer]]**.
 The database module contains the access layer to the database. All data access objects inherit from the DbObject, which provides methods for executing SQL queries via and also provides a mapping between relational data and Java data structures/types. The `ConnectionWrapper` class provides the connection to the MySQL database. It is also responsible for reloading the schema if it changed (schemaversion variable configured in the pom.xml). 
 
 #### de.hpi.bpt.chimera.history
