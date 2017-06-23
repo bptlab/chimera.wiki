@@ -1,18 +1,20 @@
 ## Configuration
 
 * [[How to configure Chimera| ChimeraConfig]]
+* Database [[How to deal with schema updates|SchemaUpdate]]
+* IDE configuration [[Configure intellij IDEA to deploy to tomcat| IdeaTomcat]]
 
 ## Architecture Overview
 
-This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code.
+This section gives an overview over the backend code and its package structure **release 1.2.1 prior to the refactoring**. It should provide a starting point for exploring the Chimera code.
 
 #### de.hpi.bpt.chimera.jcomparser 
 Responsible for de-serializing case models sent from Gryphon case modeler and saving them into the database. Case models are specified using JSON, containing XML strings to represent fragments. For the exact specification of the input format, see the [Gryphon developer documentation](https://bpt.hpi.uni-potsdam.de/Gryphon/DeveloperDocumentation).
 
-* The `de.hpi.bpt.chimera.jaxb` package contains XML wrapper classes for the deserialization of the fragments and their BPMN elements
-* The `de.hpi.bpt.chimera.json` package contains JSON wrapper classes for the deserialization of the remaining scenario data.
-* The `de.hpi.bpt.chimera.saving` package contains classes providing database access, to save newly deserialized fragments and scenario data.
-* The `de.hpi.bpt.chimera.validation` package is used to perform different checks on a scenario. This includes:
+* The `de.hpi.bpt.chimera.jcomparser.jaxb` package contains XML wrapper classes for the deserialization of the fragments and their BPMN elements
+* The `de.hpi.bpt.chimera.jcomparser.json` package contains JSON wrapper classes for the deserialization of the remaining scenario data.
+* The `de.hpi.bpt.chimera.jcomparser.saving` package contains classes providing database access, to save newly deserialized fragments and scenario data.
+* The `de.hpi.bpt.chimera.jcomparser.validation` package is used to perform different checks on a scenario. This includes:
     * Checking names to prevent SQL injection
     * Checking, that all data objects used in fragments belong to a data class defined in the case model
     * Checking the structural soundness of fragments
@@ -36,7 +38,7 @@ This package handles the execution of cases. More information can be found on a 
 
 #### de.hpi.bpt.chimera.database (UNDER REFACTORING)
 
-**The persistence layer of the Chimera engine is being refactored at the moment to use JPA, see [[ information about the new persistence layer | Persistence-Layer]]**.
+**The persistence layer of the Chimera engine is being refactored at the moment to use JPA, see [[information about the new persistence layer | Persistence-Layer]]**.
 The database module contains the access layer to the database. All data access objects inherit from the DbObject, which provides methods for executing SQL queries via and also provides a mapping between relational data and Java data structures/types. The `ConnectionWrapper` class provides the connection to the MySQL database. It is also responsible for reloading the schema if it changed (schemaversion variable configured in the pom.xml). 
 
 #### de.hpi.bpt.chimera.history
@@ -60,14 +62,11 @@ Here we describe the target architecture of Chimera after the [[ongoing refactor
 
 [[img/coarse_architecture.png]]
 
+### Package Structure
+**TODO: describe the package structure and include UML package diagram**
 
-## Event-Integration
-**TODO**
+## Event Integration
+External events often influence and drive the execution of cases. Fragment models use BPMN events to express that an (external) event is expected (*catching* events) or produced by the case (*throwing* event). BPMN provides start, intermediate, boundary, and end events that can be of different types, e.g. message, signal, or timer events. The [Gryphon case modeler](https://github.com/bptlab/gryphon) uses catching message events to indicate that external events are expected. It allows to specify an *event query* in the [Esper](https://espertech.com/esper) processing language EPL as property of the model element that is registered with the event processing platform [Unicorn](https://bpt.hpi.uni-potsdam.de/UNICORN).
 
-## Database 
+Further information on Event Integration can be found on a separate page [[Event-Integration]].
 
-* [[How to deal with schema updates|SchemaUpdate]]
-
-## IDE configuration
-
-* [[Configure intellij IDEA to deploy to tomcat| IdeaTomcat]]
