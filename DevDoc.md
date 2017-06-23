@@ -2,7 +2,7 @@
 
 * [[How to configure Chimera| ChimeraConfig]]
 
-## Architecture / Code Overview
+## Architecture Overview
 
 This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code.
 
