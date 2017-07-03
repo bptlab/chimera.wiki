@@ -47,4 +47,3 @@ To test the feature you can use the fragment modeled in Gryphon Modeler that dem
 
 ### Modelled case 
 ![Paper Handling Process](https://github.com/bptlab/chimera/blob/EdCM-FileObject/docu/use%20cases/MA%20Seminar/signavio/Fragment%2011-14.%20Paper%20Handling%20Process.png)
-
