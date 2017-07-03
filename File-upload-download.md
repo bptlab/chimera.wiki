@@ -69,6 +69,8 @@ Those requests are defined as follows, and they both execute a prepared JDBC Sta
 
 Because of how the prepared SQL-Statement is writtend and because of our approach, a file can only be uploaded once and downloaded multiple times. This behaviour could be changed by modifying the Statement that gets executed in the REST-POST described above.
 
+***
+
 ### Upload/download workflow 
 
 To test the feature you can use the fragment modeled in Gryphon Modeler that demonstrates the data handling in Chimera. The model is packed in jar file you can find [here](https://github.com/bptlab/chimera/blob/EdCM-FileObject/docu/use%20cases/MA%20Seminar/gryphon%20modeler/MASeminar(fragments%2011-14).json).
