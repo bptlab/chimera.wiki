@@ -1,4 +1,6 @@
-This wiki page describes how the user can upload or download files using Chimera case engine.
+This wiki page describes how the user can upload or download files associated with a certain attribute of a data object using the Chimera case engine and how they are stored and retreived.
+
+***
 
 ### Description
 
@@ -6,33 +8,66 @@ This wiki page describes how the user can upload or download files using Chimera
 
 ###  Frontend
  
-In frontend the object with file data attribute type and without it are handled differently. For file objects there will be created extra entry in the database and shown additional buttons in UI.
- 
-To upload or download the file you have to model an activity where this object is used as output/input. For example, you run the process and begin the activity where the file object is created. If you click terminate, you see the form to fill the attributes. If the object has a file, you see the upload and download button direct by attribute name. 
- 
+When executing and terminating an activity in the Chimera frontend, a modal window is shown, and it displays the data objects (and their respective attributes and the values) that are associated with said activity. The frontend now checks whether the attribute displayed in a row of the window is of type “File” or not and changes the properties of the row accordingly. If a File-Attribute is displayed, an Upload-Button as well as a Download-Button are shown instead of the attributes’ value that gets displayed normally.
+
+When clicking the upload button, a file choosing window opens and the user can select the file that is to be stored and associated with the upload. On successful file selection, (conceptually speaking) the file is uploaded into the database and stored there. When clicking the download button, the file will be retrieved and downloaded onto the client.
+
+From a technical point of view, more things are happening in the background, which shall be explained below. 
 The upload/download are implemented via REST.
  
-### REST
+### REST and Angular
 
-The whole implementation you can find in `ActivityRestService`. 
-By upload the engine executes POST query, what has following path
-`"files/{attributeID}/"`
-The upload function is invoked in `scenarioInstanceController` from where it is sent to `ActivityRestServer`, that handles the uploaded file.
- 
-By download the engine executes GET query with following path
-`"/files/{attributeID}/filename"`
- 
-`DataObject` can include just one distinct File object. Currently the user can't overwrite the existing file owned by data object. Once you upload the file, you can't change it. 
- 
-### Database
+Clicking the upload button in the frontend dialogue, which is defined in the  `modalTerminateActivity.html`,  triggers the `uploadFile`-function that is defined in the `scenarioInstanceController.js`, it being the responsible angular-controller for the html-page.
+`uploadFile` takes the file from the frontend and the respective attributeID and creates a REST-Post with (JEngine_Server_URL + “/” + JCore_REST_Interface + “/files/” + attributeID +“/”) and the file as an appendix. The URL translates to localhost:8080/Chimera/interface/v2/files/attributeID when running Chimera locally.
+Server-wise the REST-request is then handled in `ActivityRestService.java`
 
-Files are saved in the Database in the Table `fileUploads`. This decision was made to simplify the explicit correlation between `dataattribute_id` in `DataAttributeInstance` and `attribute_id` in `fileUploads`. The schemata for table has the following structure 
+    /**
+     * Uploads a file via the provided REST API into the database.
+     *
+     * @param attributeID   Id of attribute for which the file is to be stored.
+     * @param uploadedInputStream   Stream representation of the file that is to be stored.
+     * @param fileDetail    Details of said file.
+     * @return 202 (ACCEPTED) means that the file was stored successfully.
+     */
+    @POST
+    @Path("files/{attributeID}/")
+    @Consumes(MediaType.MULTIPART_FORM_DATA)
+
+In this POST-request, the uploaded file gets converted into a Byte-Stream and is then inserted into the database as a BLOB via a prepared JDBC Statement. The respective table `fileUploads` is defined in `chimera_db_schema.sql` and looks as follows:
 
 fileUploads
  
 * attribute_id (int(11))
 * file (LONGBLOB)
 * filename (varchar(255))
+
+The decision to save files inside the database was made to simplify the explicit correlation between dataattribute_id in DataAttributeInstance and attribute_id in fileUploads.
+
+When the download file is clicked, the method downloadFile``of the scenarioInstanceControlle is called, again with the attributeID corresponding to the attribute as a parameter. Then, firstly, a REST-GET is called, which returns the filename of the file in question. Then, after the result has been obtained, a second REST-GET is called, which returns the file itself. The file is then decoded, properly named and then a download dialogue pops up.
+Those requests are defined as follows, and they both execute a prepared JDBC Statement as well.
+
+    /**
+     * Retreives the file that is stored in the database and associated with the given attributeID.
+     *
+     * @param attributeID   Id of attribute the file is associated with.
+     * @return Returns the file as a response.
+     */
+    @GET
+    @Path("/files/{attributeID}")
+    @Produces(MediaType.WILDCARD)
+
+
+    /**
+     * Retreives the filename for the file stored in the database with the given attributeID
+     *
+     * @param attributeID   Id of attribute for which the filename is to be retrieved.
+     * @return Returns the filename as a stream if present. Else, "null" as a stream is returned.
+     */
+    @GET
+    @Path("/files/{attributeID}/filename")
+    @Produces(MediaType.APPLICATION_OCTET_STREAM)
+
+Because of how the prepared SQL-Statement is writtend and because of our approach, a file can only be uploaded once and downloaded multiple times. This behaviour could be changed by modifying the Statement that gets executed in the REST-POST described above.
 
 ### Upload/download workflow 
 
