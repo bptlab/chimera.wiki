@@ -8,6 +8,12 @@ This wiki article will describe how the behavior of BPMN ScriptTasks can be impl
 
 ***
 
+## Architecture
+
+_Here we can add a diagram of our architecture (with jar files)_
+
+***
+
 ## Sample Delegate
 
 ```java
