@@ -18,7 +18,7 @@ The upload/download are implemented via REST.
 ### REST and Angular
 
 Clicking the upload button in the frontend dialogue, which is defined in the  `modalTerminateActivity.html`,  triggers the `uploadFile`-function that is defined in the `scenarioInstanceController.js`, it being the responsible angular-controller for the html-page.
-`uploadFile` takes the file from the frontend and the respective attributeID and creates a REST-Post with (JEngine_Server_URL + “/” + JCore_REST_Interface + “/files/” + attributeID +“/”) and the file as an appendix. The URL translates to localhost:8080/Chimera/interface/v2/files/attributeID when running Chimera locally.
+`uploadFile` takes the file from the frontend and the respective attributeID and creates a REST-Post with `(JEngine_Server_URL + “/” + JCore_REST_Interface + “/files/” + attributeID +“/”)` and the file as an appendix. The URL translates to `localhost:8080/Chimera/interface/v2/files/attributeID` when running Chimera locally.
 Server-wise the REST-request is then handled in `ActivityRestService.java`
 
     /**
