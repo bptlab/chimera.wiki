@@ -1,0 +1,1 @@
+This wiki page describes how the user can upload or download files using Chimera case engine.
