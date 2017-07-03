@@ -43,7 +43,7 @@ fileUploads
 
 The decision to save files inside the database was made to simplify the explicit correlation between dataattribute_id in DataAttributeInstance and attribute_id in fileUploads.
 
-When the download file is clicked, the method downloadFile``of the scenarioInstanceControlle is called, again with the attributeID corresponding to the attribute as a parameter. Then, firstly, a REST-GET is called, which returns the filename of the file in question. Then, after the result has been obtained, a second REST-GET is called, which returns the file itself. The file is then decoded, properly named and then a download dialogue pops up.
+When the download file is clicked, the method `downloadFile` of the `scenarioInstanceController` is called, again with the attributeID corresponding to the attribute as a parameter. Then, firstly, a REST-GET is called, which returns the filename of the file in question. After the result has been obtained, a second REST-GET is called, which returns the file itself. The file is then decoded, properly named and afterwards a download dialogue pops up.
 Those requests are defined as follows, and they both execute a prepared JDBC Statement as well.
 
     /**
