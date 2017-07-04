@@ -11,44 +11,22 @@ _Diagram here_
 
 ***
 
-## Backend
-
-When executing the script task in the chimera engine, chimera will look up the `scripttaskjar` attribute fo find the jar file. Then it will
-If the ScriptTask changes to the running state, the ...
-
-***
-
 ## Architecture
 
 _Here we can add a diagram of our architecture (with jar files)_
 
 ***
 
-## Interfaces
+## Backend
 
+When executing the script task in the chimera engine, chimera will look up the `scripttaskjar` attribute fo find the jar file. Then it will
+If the ScriptTask changes to the running state, the ...
+
+### IChimeraDelegate
 ```java
 public interface IChimeraDelegate {
 
     void execute(IChimeraContext context);
-
-}
-```
-
-***
-
-## Sample Delegate
-
-### IChimeraDelegate
-```java
-import bpt.chimera.scripttasklibrary.IChimeraContext;
-import bpt.chimera.scripttasklibrary.IChimeraDelegate;
-
-public class SimpleScriptTask implements IChimeraDelegate {
-
-    @Override
-    public void execute(IChimeraContext iChimeraContext) {
-        // insert behavior code of script task here
-    }
 
 }
 ```
