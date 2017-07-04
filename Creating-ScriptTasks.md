@@ -2,9 +2,19 @@ This wiki article will describe how the behavior of BPMN ScriptTasks can be impl
 
 ***
 
-## Instructions
+## Context Class
 
-**Instructions will follow.**
+The communication of the java class with the chimera engine is implemented through a context class.
+The user has only restricted access to the functions of chimera.
+
+_Diagram here_
+
+***
+
+## Backend
+
+When executing the script task in the chimera engine, chimera will look up the `scripttaskjar` attribute fo find the jar file. Then it will
+If the ScriptTask changes to the running state, the ...
 
 ***
 
@@ -30,6 +40,6 @@ public class SimpleScriptTask implements IChimeraDelegate {
 }
 ```
 
-## Background Behavior
+## Workflow
 
-If the ScriptTask changes to the running state, the ...
+**Workflow will follow.**
