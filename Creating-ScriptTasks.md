@@ -38,7 +38,7 @@ public interface IChimeraDelegate {
 
 ## Sample Delegate
 
-#IChimeraDelegate
+### IChimeraDelegate
 ```java
 import bpt.chimera.scripttasklibrary.IChimeraContext;
 import bpt.chimera.scripttasklibrary.IChimeraDelegate;
@@ -53,7 +53,7 @@ public class SimpleScriptTask implements IChimeraDelegate {
 }
 ```
 
-#IChimeraContext
+### IChimeraContext
 ```java
 public interface IChimeraContext {
 
