@@ -24,8 +24,21 @@ _Here we can add a diagram of our architecture (with jar files)_
 
 ***
 
+## Interfaces
+
+```java
+public interface IChimeraDelegate {
+
+    void execute(IChimeraContext context);
+
+}
+```
+
+***
+
 ## Sample Delegate
 
+#IChimeraDelegate
 ```java
 import bpt.chimera.scripttasklibrary.IChimeraContext;
 import bpt.chimera.scripttasklibrary.IChimeraDelegate;
@@ -36,6 +49,21 @@ public class SimpleScriptTask implements IChimeraDelegate {
     public void execute(IChimeraContext iChimeraContext) {
         // insert behavior code of script task here
     }
+
+}
+```
+
+#IChimeraContext
+```java
+public interface IChimeraContext {
+
+    void log(String message);
+    void logError(String message);
+    Object getAttribute(String dataObjectName, String attributeName);
+    void setAttribute(String dataObjectName, String attributeName, String value);
+    int getScenarioId();
+    int getActivityId();
+    int getFragmentId();
 
 }
 ```
