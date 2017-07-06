@@ -78,7 +78,9 @@ public interface IChimeraContext {
 
 Then it will invoke the `execute` method in this java class and run the code. After that it will terminate automatically.
 
+### Notes
 
+This [stackoverflow](https://stackoverflow.com/questions/2229757/maven-add-a-dependency-to-a-jar-by-relative-path) post mentions, that the should include the .jar file another way.
 
 
 
