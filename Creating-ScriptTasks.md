@@ -81,6 +81,21 @@ This [stackoverflow](https://stackoverflow.com/questions/2229757/maven-add-a-dep
 
 **Workflow will follow.**
 
+1. Create a model in Gryphon Modeler with a script task.
+2. Fill in the attributes of the script task.
+3. Deploy the gryphon project to Chimera.
+4. Create a new java project or take an already existing project.
+5. Add the `chimera-scripttask-library.jar` as a dependency to your project
+6. Create a new java class with the same classpath as given in Gryphon Modeler
+7. Let the class implement from `IChimeraDelegate`. Your class should now look like this:
+
+"SAMPLE DELEGATE CLASS"
+
+8. Place your execution code in the `execute` method
+9. Generate a jar file with the same name as given in Gryphon Modeler
+10. Copy it to the `webapps/Chimera-Resources/` folder of your tomcat server
+11. Start the scenario in the chimera engine.
+
 ***
 
 ## Use Case: exercise operation
