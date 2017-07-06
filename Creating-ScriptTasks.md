@@ -2,12 +2,6 @@ This wiki article will describe how the behavior of BPMN ScriptTasks can be impl
 
 ***
 
-## Introduction
-
-The first implementation about the handling of script tasks in the chimera engine was implemented during the seminar "Event-driven Case Management" in 2017. ...
-
-***
-
 ## Backend
 
 In the Gryphon modeler there were added two new attributes to the script task as seen below.
@@ -86,3 +80,16 @@ This [stackoverflow](https://stackoverflow.com/questions/2229757/maven-add-a-dep
 ## Workflow
 
 **Workflow will follow.**
+
+***
+
+## Use Case: exercise operation
+
+Nowadays the excercises in lectures runs almost the same. The students gets them from tutors, work on them and hand them in before the tutors correct them. In order to standardize and automate the process using the [Chimera Engine](https://github.com/bptlab/chimera) and [Gryphon Modeler](https://github.com/bptlab/gryphon), students colloborate with experts from the BPT Chair during the seminar "Event-driven Case Management" in 2017.
+
+## Case Model
+
+"IMAGE OF CASE MODEL"
+
+
+***
