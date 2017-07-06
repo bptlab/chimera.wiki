@@ -30,8 +30,8 @@ public interface IChimeraDelegate {
 
 
 
-When executing the script task in the chimera engine, it will look up the `scripttaskjar` and `scripttaskclasspath` attributes in the xml of the
-scenario. After that the engine will lookup the jar file and the class inside of it. If any error occured, this will be logged in the log file.
+When executing the script task in the chimera engine, the `ScriptTaskExecutionBehavior` class will be called. It will collect the `scripttaskjar` and `scripttaskclasspath` attributes in the xml file of the
+scenario and after that will lookup the jar file and the class inside of it. If any error occured in the meantime, this will be logged as an error in the log file.
 
 
 
