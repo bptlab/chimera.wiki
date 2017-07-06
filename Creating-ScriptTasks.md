@@ -2,21 +2,6 @@ This wiki article will describe how the behavior of BPMN ScriptTasks can be impl
 
 ***
 
-## Context Class
-
-The communication of the java class with the chimera engine is implemented through a context class.
-The user has only restricted access to the functions of chimera.
-
-_Diagram here_
-
-***
-
-## Architecture
-
-_Here we can add a diagram of our architecture (with jar files)_
-
-***
-
 ## Backend
 
 In the Gryphon modeler there were added two new attributes to the script task as seen below.
@@ -77,6 +62,14 @@ public interface IChimeraContext {
 ```
 
 Then it will invoke the `execute` method in this java class and run the code. After that it will terminate automatically.
+
+***
+
+## Architecture
+
+_Here we can add a diagram of our architecture (with jar files)_
+
+***
 
 ### Notes
 
