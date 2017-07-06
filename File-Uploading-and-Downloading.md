@@ -10,7 +10,7 @@ This wiki page describes how the user can upload or download files associated wi
  
 When executing and terminating an activity in the Chimera frontend, a modal window is shown, and it displays the data objects (and their respective attributes and the values) that are associated with said activity. The frontend now checks whether the attribute displayed in a row of the window is of type “File” or not and changes the properties of the row accordingly. If a File-Attribute is displayed, an Upload-Button as well as a Download-Button are shown instead of the attributes’ value that gets displayed normally.
 
-When clicking the upload button, a file choosing window opens and the user can select the file that is to be stored and associated with the upload. On successful file selection, (conceptually speaking) the file is uploaded into the database and stored there. When clicking the download button, the file will be retrieved and downloaded onto the client.
+When clicking the upload button, a file choosing window opens and the user can select the file that is to be stored and associated with the attribute. On successful file selection, (conceptually speaking) the file is uploaded into the database and stored there. When clicking the download button, the file will be retrieved and downloaded onto the client.
 
 From a technical point of view, more things are happening in the background, which shall be explained below. 
 The upload/download are implemented via REST.
