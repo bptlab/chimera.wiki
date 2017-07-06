@@ -89,7 +89,18 @@ This [stackoverflow](https://stackoverflow.com/questions/2229757/maven-add-a-dep
 6. Create a new java class with the same classpath as given in Gryphon Modeler
 7. Let the class implement from `IChimeraDelegate`. Your class should now look like this:
 
-"SAMPLE DELEGATE CLASS"
+```java
+import bpt.chimera.scripttasklibrary.IChimeraContext;
+import bpt.chimera.scripttasklibrary.IChimeraDelegate;
+
+public class SampleScriptTaskDelegate implements IChimeraDelegate {
+
+    public void execute(IChimeraContext context) {
+        // insert code to execute here
+    }
+
+}
+```
 
 8. Place your execution code in the `execute` method
 9. Generate a jar file with the same name as given in Gryphon Modeler
