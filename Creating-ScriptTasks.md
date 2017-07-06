@@ -23,8 +23,8 @@ In the Gryphon modeler there were added two new attributes to the script task as
 
 ![Architecture](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/gryphon/gryphon_attributes.png)
 
-* `Script Jar File` - Name of jar file
-* `Script Task Class Path` - Classpath of java class handling the script task
+* `Script Jar File` - Name of the jar file (with `.jar` suffix)
+* `Script Task Class Path` - Classpath of the java class responsible for handling the script task
 
 
 
