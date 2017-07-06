@@ -21,17 +21,18 @@ Clicking the upload button in the frontend dialogue, which is defined in the  `m
 `uploadFile` takes the file from the frontend and the respective attributeID and creates a REST-Post with `(JEngine_Server_URL + “/” + JCore_REST_Interface + “/files/” + attributeID +“/”)` and the file as an appendix. The URL translates to `localhost:8080/Chimera/interface/v2/files/attributeID` when running Chimera locally.
 Server-wise the REST-request is then handled in `ActivityRestService.java`
 
-    /**
-     * Uploads a file via the provided REST API into the database.
-     *
-     * @param attributeID   Id of attribute for which the file is to be stored.
-     * @param uploadedInputStream   Stream representation of the file that is to be stored.
-     * @param fileDetail    Details of said file.
-     * @return 202 (ACCEPTED) means that the file was stored successfully.
-     */
-    @POST
-    @Path("files/{attributeID}/")
-    @Consumes(MediaType.MULTIPART_FORM_DATA)
+	/**
+	 * Uploads a file via the provided REST API into the database.
+	 *
+	 * @param attributeID	Id of attribute for which the file is to be stored.
+	 * @param uploadedInputStream	Stream representation of the file that is to be stored.
+	 * @param fileDetail	Details of said file.
+	 * @return 202 (ACCEPTED) means that the file was stored successfully.
+	 * Not only the file, but its file name and respective mime-type are stored in the database.
+	 */
+	@POST
+	@Path("files/{attributeID}/")
+	@Consumes(MediaType.MULTIPART_FORM_DATA)
 
 In this POST-request, the uploaded file gets converted into a Byte-Stream and is then inserted into the database as a BLOB via a prepared JDBC Statement. The respective table `fileUploads` is defined in `chimera_db_schema.sql` and looks as follows:
 
@@ -40,10 +41,11 @@ fileUploads
 * attribute_id (int(11))
 * file (LONGBLOB)
 * filename (varchar(255))
+* filetype (varchar(255))
 
-The decision to save files inside the database was made to simplify the explicit correlation between dataattribute_id in DataAttributeInstance and attribute_id in fileUploads.
+The decision to save files inside the database was made to simplify the explicit correlation between dataattribute_id in DataAttributeInstance and attribute_id in fileUploads. Also, the respective MIME-type for the file is determined when uploading and then stored in the database. This has to be done because sometimes issues arose when trying to access the content type from the file itself when downloading, now the content type gets transferred explicitly.
 
-When the download file is clicked, the method `downloadFile` of the `scenarioInstanceController` is called, again with the attributeID corresponding to the attribute as a parameter. Then, firstly, a REST-GET is called, which returns the filename of the file in question. After the result has been obtained, a second REST-GET is called, which returns the file itself. The file is then decoded, properly named and afterwards a download dialogue pops up.
+When the download file is clicked, the method `downloadFile` of the `scenarioInstanceController` is called, again with the attributeID corresponding to the attribute as a parameter. Then, firstly, a REST-GET is called, which returns the filename and the MIME content type of the file in question. After the result has been obtained, a second REST-GET is called, which returns the file itself. The file is then decoded, properly named and afterwards a download dialogue pops up.
 Those requests are defined as follows, and they both execute a prepared JDBC Statement as well.
 
     /**
@@ -57,12 +59,13 @@ Those requests are defined as follows, and they both execute a prepared JDBC Sta
     @Produces(MediaType.WILDCARD)
 
 
-    /**
-     * Retreives the filename for the file stored in the database with the given attributeID
-     *
-     * @param attributeID   Id of attribute for which the filename is to be retrieved.
-     * @return Returns the filename as a stream if present. Else, "null" as a stream is returned.
-     */
+	/**
+	 * Retreives the filename and its MIME-type for the file stored in the database with the given attributeID
+	 *
+	 * @param attributeID	Id of attribute for which the filename is to be retrieved.
+	 * @return Returns the filename and the mime-type comma-separated as a stream if present. 
+	 * Else, "null" as a stream is returned.
+	 */
     @GET
     @Path("/files/{attributeID}/filename")
     @Produces(MediaType.APPLICATION_OCTET_STREAM)
