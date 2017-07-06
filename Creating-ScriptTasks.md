@@ -19,8 +19,7 @@ _Here we can add a diagram of our architecture (with jar files)_
 
 ## Backend
 
-When executing the script task in the chimera engine, chimera will look up the `scripttaskjar` attribute fo find the jar file. Then it will
-If the ScriptTask changes to the running state, the ...
+When executing the script task in the chimera engine, it will look up the `scripttaskjar` and `scripttaskclasspath` attributes. Then it will
 
 ### IChimeraDelegate
 ```java
