@@ -2,6 +2,12 @@ This wiki article will describe how the behavior of BPMN ScriptTasks can be impl
 
 ***
 
+## Introduction
+
+The first implementation about the handling of script tasks in the chimera engine was implemented during the seminar "Event-driven Case Management" in 2017. ...
+
+***
+
 ## Backend
 
 In the Gryphon modeler there were added two new attributes to the script task as seen below.
