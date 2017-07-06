@@ -37,11 +37,19 @@ public interface IChimeraContext {
 
     void log(String message);
     void logError(String message);
+
     Object getAttribute(String dataObjectName, String attributeName);
     void setAttribute(String dataObjectName, String attributeName, String value);
-    int getScenarioId();
+
+    int getActivityInstanceId();
     int getActivityId();
-    int getFragmentId();
+
+    String getActivityName();
+
+    int getScenarioInstanceId();
+    int getScenarioId();
+
+    int getFragmentInstanceId();
 
 }
 ```
