@@ -19,7 +19,17 @@ _Here we can add a diagram of our architecture (with jar files)_
 
 ## Backend
 
-When executing the script task in the chimera engine, it will look up the `scripttaskjar` and `scripttaskclasspath` attributes. Then it will
+In the Gryphon modeler there were added two new attributes to the script task as seen below.
+
+"IMAGE HERE"
+
+* `Script Jar File` - Name of jar file
+* `Script Task Class Path` - Classpath of java class handling the script task
+
+
+
+
+
 
 ### IChimeraDelegate
 ```java
@@ -29,6 +39,19 @@ public interface IChimeraDelegate {
 
 }
 ```
+
+
+
+
+
+
+When executing the script task in the chimera engine, it will look up the `scripttaskjar` and `scripttaskclasspath` attributes in the xml of the
+scenario. After that the engine will lookup the jar file and the class inside of it. If any error occured, this will be logged in the log file.
+
+
+
+Because of security reasons, the written delegate of the script task should only have restricted access to the functionality of the chimera engine.
+That's why there was implemented a context class.
 
 ### IChimeraContext
 ```java
@@ -52,6 +75,12 @@ public interface IChimeraContext {
 
 }
 ```
+
+Then it will invoke the `execute` method in this java class and run the code. After that it will terminate automatically.
+
+
+
+
 
 ## Workflow
 
