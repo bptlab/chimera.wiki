@@ -1,4 +1,4 @@
-This wiki article will describe how the behavior of BPMN ScriptTasks can be implemented in a Model exported from [Gryphon](https://github.com/bptlab/gryphon).
+This wiki article will describe how the behavior of BPMN ScriptTasks can be implemented in the chimera engine from a model exported from [Gryphon](https://github.com/bptlab/gryphon).
 
 ***
 
@@ -11,10 +11,7 @@ In the Gryphon modeler there were added two new attributes to the script task as
 * `Script Jar File` - Name of the jar file (with `.jar` suffix)
 * `Script Task Class Path` - Classpath of the java class responsible for handling the script task
 
-
-
-
-
+TEXT TO ADD
 
 ### IChimeraDelegate
 ```java
@@ -25,15 +22,8 @@ public interface IChimeraDelegate {
 }
 ```
 
-
-
-
-
-
 When executing the script task in the chimera engine, the `ScriptTaskExecutionBehavior` class will be called. It will collect the `scripttaskjar` and `scripttaskclasspath` attributes in the xml file of the
 scenario and after that will lookup the jar file and the class inside of it. If any error occured in the meantime, this will be logged as an error in the log file.
-
-
 
 Because of security reasons, the written delegate of the script task should only have restricted access to the functionality of the chimera engine.
 That's why there was implemented a context class.
@@ -87,7 +77,7 @@ This [stackoverflow](https://stackoverflow.com/questions/2229757/maven-add-a-dep
 4. Create a new java project or take an already existing project.
 5. Add the `chimera-scripttask-library.jar` as a dependency to your project
 6. Create a new java class with the same classpath as given in Gryphon Modeler
-7. Let the class implement from `IChimeraDelegate`. Your class should now look like this:
+7. Let the class implement from `IChimeraDelegate`. It should now look like this:
 
 ```java
 import bpt.chimera.scripttasklibrary.IChimeraContext;
@@ -102,8 +92,8 @@ public class SampleScriptTaskDelegate implements IChimeraDelegate {
 }
 ```
 
-8. Place your execution code in the `execute` method
-9. Generate a jar file with the same name as given in Gryphon Modeler
+8. Place your code in the `execute` method
+9. Generate a jar file with the same name as given in Gryphon Modeler. You don't need to export the `chimera-scripttask-library.jar` as a dependency inside of it.
 10. Copy it to the `webapps/Chimera-Resources/` folder of your tomcat server
 11. Start the scenario in the chimera engine and the script task will be executed.
 
@@ -116,6 +106,5 @@ Nowadays the excercises in lectures runs almost the same. The students gets them
 ## Case Model
 
 "IMAGE OF CASE MODEL"
-
 
 ***
