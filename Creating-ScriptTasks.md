@@ -94,7 +94,7 @@ This [stackoverflow](https://stackoverflow.com/questions/2229757/maven-add-a-dep
 8. Place your execution code in the `execute` method
 9. Generate a jar file with the same name as given in Gryphon Modeler
 10. Copy it to the `webapps/Chimera-Resources/` folder of your tomcat server
-11. Start the scenario in the chimera engine.
+11. Start the scenario in the chimera engine and the script task will be executed.
 
 ***
 
