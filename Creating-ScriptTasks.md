@@ -103,7 +103,7 @@ public class SampleScriptTaskDelegate implements IChimeraDelegate {
 
 Nowadays the excercises in lectures runs almost the same. The students gets them from tutors, work on them and hand them in before the tutors correct them. In order to standardize and automate the process using the [Chimera Engine](https://github.com/bptlab/chimera) and [Gryphon Modeler](https://github.com/bptlab/gryphon), students colloborate with experts from the BPT Chair during the seminar "Event-driven Case Management" in 2017.
 
-## Case Model
+### Case Model
 
 "IMAGE OF CASE MODEL"
 
