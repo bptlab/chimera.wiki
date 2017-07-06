@@ -45,7 +45,7 @@ fileUploads
 
 The decision to save files inside the database was made to simplify the explicit correlation between dataattribute_id in DataAttributeInstance and attribute_id in fileUploads. Also, the respective MIME-type for the file is determined when uploading and then stored in the database. This has to be done because sometimes issues arose when trying to access the content type from the file itself when downloading, now the content type gets transferred explicitly.
 
-When the download file is clicked, the method `downloadFile` of the `scenarioInstanceController` is called, again with the attributeID corresponding to the attribute as a parameter. Then, firstly, a REST-GET is called, which returns the filename and the MIME content type of the file in question. After the result has been obtained, a second REST-GET is called, which returns the file itself. The file is then decoded, properly named and afterwards a download dialogue pops up.
+When the download file is clicked, the method `downloadFile` of the `scenarioInstanceController` is called, again with the attributeID corresponding to the attribute as a parameter. Then, firstly, a REST-GET is called, which returns the filename and the MIME content type of the file in question. After the result has been obtained, a second REST-GET is called, which returns the file itself. The resulting data is stored in an intermediate `blob` from where the contents that will be saved to the local machine with the proper file name are retrieved from, after the downloading dialogue has been accepted.
 Those requests are defined as follows, and they both execute a prepared JDBC Statement as well.
 
     /**
@@ -70,7 +70,7 @@ Those requests are defined as follows, and they both execute a prepared JDBC Sta
     @Path("/files/{attributeID}/filename")
     @Produces(MediaType.APPLICATION_OCTET_STREAM)
 
-Because of how the prepared SQL-Statement is writtend and because of our approach, a file can only be uploaded once and downloaded multiple times. This behaviour could be changed by modifying the Statement that gets executed in the REST-POST described above.
+Because of how the prepared SQL-Statement used for inserting the file into the database is written and because of our approach, a file can only be uploaded once and downloaded multiple times. This behaviour could be changed by modifying the Statement that gets executed in the REST-POST described above, should the need arise.
 
 ***
 
