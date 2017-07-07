@@ -1,17 +1,46 @@
-This wiki article will describe how the behavior of BPMN ScriptTasks can be implemented in the chimera engine from a model exported from [Gryphon](https://github.com/bptlab/gryphon).
+This wiki article will describe how the behavior of BPMN script tasks can be implemented in the chimera engine from a model exported from [Gryphon](https://github.com/bptlab/gryphon).
+
+## Workflow
+
+**Workflow will follow.**
+
+![Workflow](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/HowToDeploy.png)
+
+1. Create your business model using the [Gryphon modeler](https://github.com/bptlab/gryphon)
+1. Add a script task to your model and specify the required attributes (explanation of both can be found below)
+1. Deploy your model to Chimera
+1. Create a new Java project or take an already existing project
+1. Add the `chimera-scripttask-library.jar` as a dependency to your project, which you find in the local maven repository of Chimera located under `/src/main/resources/chimera-repository`
+1. Create a Java class which implements `IChimeraDelegate`. Attention: Be aware of your specified classpath of step 2:
+```java
+import bpt.chimera.scripttasklibrary.IChimeraContext;
+import bpt.chimera.scripttasklibrary.IChimeraDelegate;
+
+public class SampleScriptTaskDelegate implements IChimeraDelegate {
+
+    public void execute(IChimeraContext context) {
+        // insert code to execute here
+    }
+
+}
+```
+7. Place your code in the `execute` method. You can access variables of Chimera by calling the context parameter.
+1. Generate a jar file with the same name as given in Gryphon Modeler. You don't need to export the `chimera-scripttask-library.jar` as a dependency inside of it.
+1. Copy it to the `webapps/Chimera-Resources/` folder of your tomcat server
+1. Start your scenario and process you tasks automatically
 
 ***
 
 ## Backend
 
-In the Gryphon modeler there were added two new attributes to the script task as seen below.
+In order to specify the .jar and the delegate to be executed, we've added two new attributes to the Gryphon modeler:
 
-![Architecture](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/gryphon/gryphon_attributes.png)
+![Attributes](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/gryphon_attributes.png)
 
 * `Script Jar File` - Name of the jar file (with `.jar` suffix)
 * `Script Task Class Path` - Classpath of the java class responsible for handling the script task
 
-TEXT TO ADD
+Both values are parsed and then stored in the database. When the script task gets enabled, Chimera will load the user implemented JARs, Java classes and will call the execute method. During execution, the `ScriptTaskExecutionBehavior` will obtain both attributes, `scripttaskjar` and `scripttaskclasspath`. Erros during this process are logged. The execute method is defined by an interface called IChimeraDelegate.
 
 ### IChimeraDelegate
 ```java
@@ -21,12 +50,7 @@ public interface IChimeraDelegate {
 
 }
 ```
-
-When executing the script task in the chimera engine, the `ScriptTaskExecutionBehavior` class will be called. It will collect the `scripttaskjar` and `scripttaskclasspath` attributes in the xml file of the
-scenario and after that will lookup the jar file and the class inside of it. If any error occured in the meantime, this will be logged as an error in the log file.
-
-Because of security reasons, the written delegate of the script task should only have restricted access to the functionality of the chimera engine.
-That's why there was implemented a context class.
+IChimeraDelegate is as simple as it looks like. There is just one method, called `execute`, which is called during execution. For the sake of security, user implemented JAVA classes don't have direct access to the database. An interface called `IChimeraContext` connect both, database and Script Task code. 
 
 ### IChimeraContext
 ```java
@@ -51,60 +75,50 @@ public interface IChimeraContext {
 }
 ```
 
-Then it will invoke the `execute` method in this java class and run the code. After that it will terminate automatically.
+Most valuable functions are `getAttributes` and `setAttribute` which allow modifying data classes of your model. Unfortunately, modifying self defined classes in your model isn't really supported yet. Scalar data types work as expected. Errors can easily logged using the `log` and the `logError` methods. This log is written to the usual Chimera log file located under `${Catalina.Home}/logs/chimera.log`. 
+Other method are provided in order to obtain meta data about your current execution context, e.g. your fragment id.
 
 ***
 
 ## Architecture
 
-_Here we can add a diagram of our architecture (with jar files)_
+![Architecture](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/Architecture.png)
 
 ***
 
 ### Notes
 
-This [stackoverflow](https://stackoverflow.com/questions/2229757/maven-add-a-dependency-to-a-jar-by-relative-path) post mentions, that the should include the .jar file another way.
+#### Script task library (local Maven repository)
 
-
-
-## Workflow
-
-**Workflow will follow.**
-
-1. Create a model in Gryphon Modeler with a script task.
-2. Fill in the attributes of the script task.
-3. Deploy the gryphon project to Chimera.
-4. Create a new java project or take an already existing project.
-5. Add the `chimera-scripttask-library.jar` as a dependency to your project
-6. Create a new java class with the same classpath as given in Gryphon Modeler
-7. Let the class implement from `IChimeraDelegate`. It should now look like this:
-
-```java
-import bpt.chimera.scripttasklibrary.IChimeraContext;
-import bpt.chimera.scripttasklibrary.IChimeraDelegate;
-
-public class SampleScriptTaskDelegate implements IChimeraDelegate {
-
-    public void execute(IChimeraContext context) {
-        // insert code to execute here
-    }
-
-}
+We've found this [stackoverflow post](https://stackoverflow.com/questions/2229757/maven-add-a-dependency-to-a-jar-by-relative-path) which advise against adding a dependency with system scope. Therefore, we've added a local file-based Maven repository which is located under `/src/main/resources/chimera-repository`. This repository is registered in Chimeras `pom.xml`:
+```xml
+<repositories>
+	<repository>
+		<id>chimera-repository</id>
+		<url>file://${basedir}/src/main/resources/chimera-repository</url>
+	</repository>
+</repositories>
 ```
+New 3rd party JARs can be added as follows:
+`mvn install:install-file -Dfile=<path-to-file> -DgroupId=<group-id> -DartifactId=<artifact-id> -Dversion=<version> -Dpackaging=<packaging>`. After that, you can add your dependency as usual, e.g.:
+```xml
+<dependency>
+	<groupId>bpt.chimera.scripttasks</groupId>
+	<artifactId>interfaces</artifactId>
+	<version>1.0</version>
+</dependency>
+```
+We highly recommend to add the whole Chimera project to the central maven repository. That would simplify the whole process for the customer, the implementer of a script task. 
 
-8. Place your code in the `execute` method
-9. Generate a jar file with the same name as given in Gryphon Modeler. You don't need to export the `chimera-scripttask-library.jar` as a dependency inside of it.
-10. Copy it to the `webapps/Chimera-Resources/` folder of your tomcat server
-11. Start the scenario in the chimera engine and the script task will be executed.
+#### Service Task vs. Script Task
+
+An employee of the BPT chair has mentioned that this implementation is more about a service task instead of a script task. Both, service and script task, automatically execute code written by the modeler. Mostly, script tasks contain some lines of code and contain very easy statements like checking whether an object is set to a state or not. Service tasks contain more lines of code and can communicate with other systems (e.g. by calling APIs). 
+We haven't renamed our implementation and kept the old names. But we are free for renaming if requested.
 
 ***
 
-## Use Case: exercise operation
+## Event-driven Case Management during Summer 2017
 
-Nowadays the excercises in lectures runs almost the same. The students gets them from tutors, work on them and hand them in before the tutors correct them. In order to standardize and automate the process using the [Chimera Engine](https://github.com/bptlab/chimera) and [Gryphon Modeler](https://github.com/bptlab/gryphon), students colloborate with experts from the BPT Chair during the seminar "Event-driven Case Management" in 2017.
-
-### Case Model
-
-"IMAGE OF CASE MODEL"
+We have participated in the seminar Event-driven Case Management during summer 2017. Our goal was to model and implement a fragment based model which is about organizing and executing exercises for seminars and courses at our university. We have modeled our use case using the Gryphon modeler and executed it using the Chimera engine. During implementation; we figured out that there is the lack of executing script tasks and started implementation of this feature. Our result is described in this wiki article. 
 
 ***
