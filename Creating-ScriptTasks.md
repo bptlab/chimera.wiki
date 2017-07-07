@@ -1,9 +1,8 @@
-This wiki article will describe how the behavior of BPMN script tasks can be implemented in the chimera engine from a model exported from [Gryphon](https://github.com/bptlab/gryphon).
+This wiki article describe how the behavior of BPMN script tasks is implemented in the chimera engine from a model exported from [Gryphon](https://github.com/bptlab/gryphon).
 
 ## Workflow
 
-**Workflow will follow.**
-
+** Overview about the deployment process: **
 ![Workflow](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/HowToDeploy.png)
 
 1. Create your business model using the [Gryphon modeler](https://github.com/bptlab/gryphon)
@@ -27,7 +26,7 @@ public class SampleScriptTaskDelegate implements IChimeraDelegate {
 7. Place your code in the `execute` method. You can access variables of Chimera by calling the context parameter.
 1. Generate a jar file with the same name as given in Gryphon Modeler. You don't need to export the `chimera-scripttask-library.jar` as a dependency inside of it.
 1. Copy it to the `webapps/Chimera-Resources/` folder of your tomcat server
-1. Start your scenario and process you tasks automatically
+1. Start your scenario and process your tasks automatically
 
 ***
 
@@ -114,6 +113,11 @@ We highly recommend to add the whole Chimera project to the central maven reposi
 
 An employee of the BPT chair has mentioned that this implementation is more about a service task instead of a script task. Both, service and script task, automatically execute code written by the modeler. Mostly, script tasks contain some lines of code and contain very easy statements like checking whether an object is set to a state or not. Service tasks contain more lines of code and can communicate with other systems (e.g. by calling APIs). 
 We haven't renamed our implementation and kept the old names. But we are free for renaming if requested.
+
+#### Inconsistent deployment process
+
+Currently, the deployment process is inconsistent. You have to deploy your case model from Gryphon to Chimera using the built-in deployment function of Gryphon. In addition, you have to create a JAR file and put that file on your tomcat server. 
+We recommend to simplify this process for the user. One opportunity is to download the case model as a json/xml file and put that into your JAR file. Then both, model and script tasks, can be loaded from the JAR file and the user only has one deployment path.
 
 ***
 
