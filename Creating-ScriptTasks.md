@@ -124,4 +124,9 @@ We recommend to simplify this process for the user. One opportunity is to downlo
 
 We have participated in the seminar Event-driven Case Management during summer 2017. Our goal was to model and implement a fragment based model which is about organizing and executing exercises for seminars and courses at our university. We have modeled our use case using the Gryphon modeler and executed it using the Chimera engine. During implementation we figured out that there is the lack of executing script tasks and started implementation of this feature. Our result is described in this wiki article. 
 
+Here you can find our work results:
+
+* a JSON file of a sample model implemented in Gryphon which can be deployed to Chimera engine, a sample jar file and the project for the execution of the script task - download here
+* the bpmn fragments and a signavio archive with the implemented models from the seminar - download here
+
 ***
