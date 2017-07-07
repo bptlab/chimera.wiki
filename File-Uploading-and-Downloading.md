@@ -76,12 +76,12 @@ Because of how the prepared SQL-Statement used for inserting the file into the d
 
 ### Architecture
 
-![Architecture](https://github.com/bptlab/chimera/blob/EdCM-FileObject/docu/use%20cases/MA%20Seminar/Architecture%20File%20Upload:Download.png)
+![Architecture](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/MA%20Seminar/Architecture%20File%20Upload:Download.png)
 ***
 
 ### Upload/download workflow 
 
-To test the feature you can use the fragment modeled in Gryphon Modeler that demonstrates the data handling in Chimera. The model is packed in json file you can find [here](https://github.com/bptlab/chimera/blob/EdCM-FileObject/docu/use%20cases/MA%20Seminar/gryphon%20modeler/MASeminar(fragments%2011-14).json).
+To test the feature you can use the fragment modeled in Gryphon Modeler that demonstrates the data handling in Chimera. The model is packed in json file you can find [here](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/MA%20Seminar/gryphon%20modeler/MASeminar(fragments%2011-14).json).
  
 1. Export to Chimera the process model that includes data objects with File attribute(-s). You can use Gryphon Modeler as well as Postman to send the data to Chimera.
 2. Start the new instance of case.
@@ -91,7 +91,7 @@ To test the feature you can use the fragment modeled in Gryphon Modeler that dem
 6. The file after upload is saved to the database.
 
 ### Modelled case 
-![Paper Handling Process](https://github.com/bptlab/chimera/blob/EdCM-FileObject/docu/use%20cases/MA%20Seminar/signavio/Fragment%2011-14.%20Paper%20Handling%20Process.png)
+![Paper Handling Process](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/MA%20Seminar/signavio/Fragment%2011-14.%20Paper%20Handling%20Process.png)
 
 ### Use Case: Master Seminar Planning
 
@@ -100,6 +100,6 @@ The documented feature was implemented within the scope of modeling and implemen
 Every semester the BPT Chair offers master seminars for students. The planning and execution of seminar consists of the various processes synchronized with each other. In order to simplify and automate the whole process group of students collaborating with the experts in the field created and executed business process using Gryphon Modeler and Chimera Engine.
 
 Here you can find the results of the work:
-json file of models implemented in Gryphon, that can be deployed in Chimera engine directly - [go to json file](https://github.com/bptlab/chimera/blob/EdCM-FileObject/docu/use%20cases/MA%20Seminar/gryphon%20modeler/MASeminar.json)
+json file of models implemented in Gryphon, that can be deployed in Chimera engine directly - [go to json file](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/MA%20Seminar/gryphon%20modeler/MASeminar.json)
 
-archive with models from Signavio Modelling Tool - [go to archive](https://github.com/bptlab/chimera/blob/EdCM-FileObject/docu/use%20cases/MA%20Seminar/signavio/ArchiveBPMN.zip)
+archive with models from Signavio Modelling Tool - [go to archive](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/MA%20Seminar/signavio/ArchiveBPMN.zip)
