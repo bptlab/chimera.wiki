@@ -5,7 +5,7 @@ This wiki article describe how the behavior of BPMN script tasks is implemented 
 ![Workflow](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/excersises/HowToDeploy.png )
 
 1. Create your business model using the [Gryphon modeler](https://github.com/bptlab/gryphon)
-1. Add a script task to your model and specify the required attributes (explanation of both can be found below in the Section [Backend](#Backend))
+1. Add a script task to your model and specify the required attributes (explanation of both can be found below in the Section [backend](#backend))
 1. Deploy your model to Chimera
 1. Create a new Java project or take an already existing project
 1. Add the `chimera-scripttask-library.jar` as a dependency to your project. You can get that file from the local maven repository of Chimera located under `/src/main/resources/chimera-repository`
@@ -29,7 +29,7 @@ public class SampleScriptTaskDelegate implements IChimeraDelegate {
 
 ***
 
-## Backend
+## backend
 
 In order to specify the .jar and the delegate to be executed, we've added two new attributes to the Gryphon modeler:
 
