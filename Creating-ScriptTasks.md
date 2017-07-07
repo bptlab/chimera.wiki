@@ -3,7 +3,7 @@ This wiki article describe how the behavior of BPMN script tasks is implemented 
 ## Workflow
 
 ** Overview about the deployment process: **
-![Workflow](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/HowToDeploy.png)
+![Workflow](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/excersises/HowToDeploy.png )
 
 1. Create your business model using the [Gryphon modeler](https://github.com/bptlab/gryphon)
 1. Add a script task to your model and specify the required attributes (explanation of both can be found below)
@@ -34,7 +34,7 @@ public class SampleScriptTaskDelegate implements IChimeraDelegate {
 
 In order to specify the .jar and the delegate to be executed, we've added two new attributes to the Gryphon modeler:
 
-![Attributes](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/gryphon_attributes.png)
+![Attributes](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/excersises/gryphon_attributes.png )
 
 * `Script Jar File` - Name of the jar file (with `.jar` suffix)
 * `Script Task Class Path` - Classpath of the java class responsible for handling the script task
@@ -81,7 +81,7 @@ Other method are provided in order to obtain meta data about your current execut
 
 ## Architecture
 
-![Architecture](https://github.com/bptlab/chimera/blob/EdCM-ScriptTasks/docu/use%20cases/excersises/Architecture.png)
+![Architecture](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/excersises/Architecture.png )
 
 ***
 
