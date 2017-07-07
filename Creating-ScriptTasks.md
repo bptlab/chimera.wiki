@@ -127,6 +127,6 @@ We have participated in the seminar Event-driven Case Management during summer 2
 Here you can find our work results:
 
 * a JSON file of a sample model implemented in Gryphon which can be deployed to Chimera engine, a sample jar file and the project for the execution of the script task - download here
-* the bpmn fragments and a signavio archive with the implemented models from the seminar - download here
+* the bpmn fragments and a signavio archive with the implemented models from the seminar - [download here](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/excersises/EdCM_UseCaseExcercises.zip)
 
 ***
