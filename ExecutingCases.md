@@ -1,6 +1,7 @@
 This wiki page describes how cases are instantiated and executed by the Chimera case engine.
 
-## Execution Service (**Todo: split up in ExecutionService and CaseExecutioner)
+## Execution Service
+(**Todo: split up in ExecutionService and CaseExecutioner)
 The `ExecutionService` class handles the creation and execution of cases. For each case model a new `ExecutionService` object is created, responsible to handle that case model and its cases. A static map relates case model ids to the respective `ExecutionService` object. 
 
 ### ~ScenarioInstance~ Case
