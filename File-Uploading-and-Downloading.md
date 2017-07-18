@@ -76,7 +76,7 @@ Because of how the prepared SQL-Statement used for inserting the file into the d
 
 ### Architecture
 
-![Architecture](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/MA%20Seminar/Architecture%20File%20Upload:Download.png)
+![Architecture](https://github.com/bptlab/chimera/blob/EdCM/docu/use%20cases/MA%20Seminar/Architecture%20File%20UploadDownload.png)
 ***
 
 ### Upload/download workflow 
