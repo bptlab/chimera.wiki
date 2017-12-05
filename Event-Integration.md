@@ -1,6 +1,7 @@
 **Todo**
-- link to Beyer's BA thesis
 - link to Demo papers
+
+The event integration is described in detail in the [BA thesis of Jonas Beyer (German)](https://bpt.hpi.uni-potsdam.de/foswiki/pub/Public/BaTheses/Beyer16_BA_Integration%20von%20Ereignisverarbeitung.pdf)
 
 ## Unicorn event processing platform
 
