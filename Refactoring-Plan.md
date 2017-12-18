@@ -53,7 +53,7 @@
 - package database deleted
 - jcomparser.validation.FragmentValidator: not re-implemented yet
 - jcomparser.validation.SoundnessValidator: not re-implemented yet
-- jcomparser.validation.* moved to validation.old
+- jcomparser.validation.* moved to validation.old, functionality commented out
 - jconfiguration.rest.RestConfigurator: works for Email task configuration, package renamed to configuration
 - **No runtime information is written to database, only the case model**
-- jhistory.HistoryService needs access to DbLogEntry and DbScenarioInstance, needs to be re-implemented. Moved 
+- jhistory.HistoryService needs access to DbLogEntry and DbScenarioInstance, needs to be re-implemented. Renamed package to history.
