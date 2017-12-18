@@ -43,3 +43,17 @@
 
 - Use the runtime classes instead
 - Finally, delete the database package
+
+## Classes left to refactor
+
+- execution.eventhandling.EventSpawner: Uses DbDataClass to find whether a DO is an event class
+- parsing of event classes from Gryphon
+- package janalytics deleted
+- package jusermanagement deleted
+- package database deleted
+- jcomparser.validation.FragmentValidator: not re-implemented yet
+- jcomparser.validation.SoundnessValidator: not re-implemented yet
+- jcomparser.validation.* moved to validation.old
+- jconfiguration.rest.RestConfigurator: works for Email task configuration, package renamed to configuration
+- **No runtime information is written to database, only the case model**
+- jhistory.HistoryService needs access to DbLogEntry and DbScenarioInstance, needs to be re-implemented. Moved 
