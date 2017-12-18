@@ -60,3 +60,6 @@
 - util package needs to be checked
 - jcore
   - need to implement BoundaryEvents
+  - ReceiveTask should not be supported
+  - IntermediateThrowEvent needs to be implemented
+  - Get rid of event classes, they are data classes with a 'is_event' boolean flag, they are usual data classes, but can be used as input to intermediate throw events
