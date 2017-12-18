@@ -57,3 +57,6 @@
 - jconfiguration.rest.RestConfigurator: works for Email task configuration, package renamed to configuration
 - **No runtime information is written to database, only the case model**
 - jhistory.HistoryService needs access to DbLogEntry and DbScenarioInstance, needs to be re-implemented. Renamed package to history.
+- util package needs to be checked
+- jcore
+-- need to implement BoundaryEvents
