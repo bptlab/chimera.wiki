@@ -6,21 +6,27 @@
 
 ## Architecture Overview
 
-This section gives an overview over the backend code and its package structure **release 1.2.1 prior to the refactoring**. It should provide a starting point for exploring the Chimera code.
+This section gives an overview over the backend code and its package structure **release 1.3.1 prior to the refactoring**. It should provide a starting point for exploring the Chimera code.
 
-#### de.hpi.bpt.chimera.jcomparser 
-Responsible for de-serializing case models sent from Gryphon case modeler and saving them into the database. Case models are specified using JSON, containing XML strings to represent fragments. For the exact specification of the input format, see the [Gryphon developer documentation](https://bpt.hpi.uni-potsdam.de/Gryphon/DeveloperDocumentation).
+#### de.hpi.bpt.chimera.model
+This package provides the object structure for case models.
 
-* The `de.hpi.bpt.chimera.jcomparser.jaxb` package contains XML wrapper classes for the deserialization of the fragments and their BPMN elements
-* The `de.hpi.bpt.chimera.jcomparser.json` package contains JSON wrapper classes for the deserialization of the remaining scenario data.
-* The `de.hpi.bpt.chimera.jcomparser.saving` package contains classes providing database access, to save newly deserialized fragments and scenario data.
-* The `de.hpi.bpt.chimera.jcomparser.validation` package is used to perform different checks on a scenario. This includes:
+#### de.hpi.bpt.chimera.persistencemanager
+The Persistence Manager is responsible for saving Case Models and Cases into the database.
+
+#### de.hpi.bpt.chimera.parser
+Responsible for de-serializing case models sent from Gryphon case modeler. Case models are specified using JSON, containing XML strings to represent fragments. For the exact specification of the input format, see the [Gryphon developer documentation](https://bpt.hpi.uni-potsdam.de/Gryphon/DeveloperDocumentation).
+
+* The `de.hpi.bpt.chimera.parser` package contains JSON wrapper classes for the deserialization of case model data.
+* The `de.hpi.bpt.chimera.parser.fragment` package contains parser classes for retrieving information from the given data to parse a fragment.
+* The `de.hpi.bpt.chimera.parser.fragment.bpmn` package contains classes to parse the XML wrapper classes in a useful object struture.
+* The `de.hpi.bpt.chimera.parser.fragment.bpmn.unmarshaller.xml` package contains XML wrapper classes for the deserialization of the fragments and their BPMN elements
+* The `de.hpi.bpt.chimera.validation` package is used to perform different checks on a case model. This includes:
     * Checking names to prevent SQL injection
     * Checking, that all data objects used in fragments belong to a data class defined in the case model
-    * Checking the structural soundness of fragments
     * Validating that activities only perform such data object transitions that are conformant with the object lifecycle (OLC)
 
-#### de.hpi.bpt.chimera.jcore
+#### de.hpi.bpt.chimera.execution
 This package handles the execution of cases. More information can be found on a separate page [[ExecutingCases]].
 
 * package `de.hpi.bpt.chimera.jcore.rest` defines the REST interface (created with [Jersey](https://jersey.java.net/)). The REST interface is documented with swagger. An interactive documentation is available at in the deployed system at https://bpt-lab.org/ChimeraDev/swagger.
