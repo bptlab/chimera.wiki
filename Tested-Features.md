@@ -23,6 +23,19 @@ ExclusiveGatewayInstanceControlFlowDecisionsTest (Test the evaluation of transit
         * **MessageReceiveBehaviorTest** (Tests the correct controlflow and registratation of MessageReceiveEvents. Therefore only the registration at the EventDispatcher is checked and not the interaction with unicorn.) 
 
 # Features To Test In Future
+ * The complete persistence not only for one simple Case, to check whether the complete persistence of running cases and all the possible Controlnodes and Dataobjects are saved in the right state as a snapshot of the running system. Maybe also check for conflicts because of parallel execution of the execution and persistence of cases.
+
+* Test all possible controlnode. For example TimerEvents are still missing.
+
+* Use mocking for tests which don't work chimera local. For example the correct sending of an Email, the registration of events at Unicorn and maybe also refactor the test for WebServiceTasks so they aren't depending on a special Website.
+
+* Maybe create some tests for the REST api-functions, which also have to use mocking.
+
+* Tests for history and logging.
+
+* Tests for validation
+
+* Maybe create one complex CaseModel covering a lot of possibilities, execute it, and the assert the end state (State of controlnodes, values of DataAttributes of Controlnodes ...) to have one single test for whole chimera.
 
 
 
