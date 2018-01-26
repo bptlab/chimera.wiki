@@ -6,6 +6,9 @@
   * **BpmnXmlFragmentParserTest** ( Very simple test for parsing of incoming and outgoing ControlNodes. Maybe should be extended.)
   * **EventParserTest** (Tests the correct parsing of the event behavior for message- send and receive, timer-, and timer-/message- boundary events.)
 
+* ## CasePersistence
+  * SimpleCasePersistenceTest (Test the persistence of running cases. Therefore do the same as ExclusiveGatewayInstanceControlFlowTest but now only execute half of the case, save everything to the database (via PersistenceManager), load the half executed case again and execute the rest of the case.)
+
 * ## execution
   * ### controlnodes
     * #### activity
@@ -18,6 +21,9 @@ ExclusiveGatewayInstanceControlFlowDecisionsTest (Test the evaluation of transit
     * ### event
       * #### behavior
         * **MessageReceiveBehaviorTest** (Tests the correct controlflow and registratation of MessageReceiveEvents. Therefore only the registration at the EventDispatcher is checked and not the interaction with unicorn.) 
+
+# Features To Test In Future
+
 
 
 
