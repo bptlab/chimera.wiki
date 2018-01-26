@@ -11,7 +11,7 @@ This section gives an overview over the backend code and its package structure *
 #### de.hpi.bpt.chimera.model
 This package provides the object structure for case models.
 
-[[img/Chimera CaseModel.png]]
+[[img/chimera_model.png]]
 
 #### de.hpi.bpt.chimera.persistencemanager
 The Persistence Manager is responsible for saving Case Models and Cases into the database.
