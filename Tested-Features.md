@@ -22,7 +22,7 @@ ExclusiveGatewayInstanceControlFlowDecisionsTest (Test the evaluation of transit
       * #### behavior
         * **MessageReceiveBehaviorTest** (Tests the correct controlflow and registratation of MessageReceiveEvents. Therefore only the registration at the EventDispatcher is checked and not the interaction with unicorn.) 
 
-# Features To Test In Future
+# Features to test in future
  * The complete persistence not only for one simple Case, to check whether the complete persistence of running Cases and all the possible Controlnodes and Dataobjects are saved in the right state as a snapshot of the running system. Maybe also check for conflicts because of parallel execution of the execution and persistence of Cases.
 
 * Test all possible controlnode. For example TimerEvents are still missing.
