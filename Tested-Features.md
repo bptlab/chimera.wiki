@@ -35,7 +35,7 @@ ExclusiveGatewayInstanceControlFlowDecisionsTest (Test the evaluation of transit
 
 * Tests for validation
 
-* Maybe create one complex CaseModel covering a lot of possibilities, execute it, and the assert the end state (State of controlnodes, values of DataAttributes of Controlnodes ...) to have one single test for whole chimera.
+* Maybe create one complex CaseModel covering a lot of possibilities, execute it, and the assert the end state (State of Controlnodes, values of DataAttributes of Controlnodes ...) to have one single test for whole chimera.
 
 
 
