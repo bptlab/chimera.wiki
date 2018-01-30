@@ -42,7 +42,8 @@ This package handles the execution of cases. More information can be found on a 
 
 * package `de.hpi.bpt.chimera.execution.data` contains the data manager a logic unit for every case executioner for managing data objects during the case execution. It creates and locks data objects and checks the termination condition.
 
-#### package `de.hpi.bpt.chimera.rest` defines the REST interface (created with [Jersey](https://jersey.java.net/)). The REST interface is documented with swagger. An interactive documentation is available at in the deployed system at https://bpt-lab.org/ChimeraDev/swagger.
+#### de.hpi.bpt.chimera.rest
+Defines the REST interface (created with [Jersey](https://jersey.java.net/)). The REST interface is documented with swagger. An interactive documentation is available in the deployed system at https://bpt-lab.org/ChimeraDev/swagger.
 
 #### de.hpi.bpt.chimera.history
 Provides classes and a REST interface for logging and retrieving the steps of the case execution. Chimera logs a)     state changes of activity instances, b) state changes of data objects, and c) value changes of data attributes (**TODO**: state changes of events). The log can be exported in XES data format.
