@@ -8,7 +8,7 @@
 
 [[img/coarse_architecture.png]]
 
-This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code.
+This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code. An overview of the architecture prior to release 1.3 can be found [[here | Architecture-1-2-1]]
 
 #### de.hpi.bpt.chimera.model
 This package provides the object structure for case models.
