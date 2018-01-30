@@ -8,7 +8,7 @@
 
 [[img/coarse_architecture.png]]
 
-This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code. An overview of the architecture prior to release 1.3 can be found [[here | Architecture-1-2-1]]
+This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code. An overview of the architecture prior to release 1.3 can be found [[here | Architecture-1.2.1]]
 
 #### de.hpi.bpt.chimera.model
 This package provides the object structure for case models.
@@ -16,7 +16,7 @@ This package provides the object structure for case models.
 ![](img/chimera_model.png)
 
 #### de.hpi.bpt.chimera.persistencemanager
-The Persistence Manager is responsible for saving Case Models and Cases into the database. See therefore [[information about the new persistence layer | Persistence-Layer]]
+The Persistence Manager is responsible for saving Case Models and Cases into the database. More information about the new persistence layer implemented with JPA 2 and [EclipseLink](https://www.eclipse.org/eclipselink/) can be found [[here | Persistence-Layer]].
 
 #### de.hpi.bpt.chimera.parser
 Responsible for de-serializing case models sent from Gryphon case modeler. Case models are specified using JSON, containing XML strings to represent fragments. For the exact specification of the input format, see the [Gryphon developer documentation](https://bpt.hpi.uni-potsdam.de/Gryphon/DeveloperDocumentation).
