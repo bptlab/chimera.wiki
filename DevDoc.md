@@ -6,7 +6,9 @@
 
 ## Architecture Overview
 
-This section gives an overview over the backend code and its package structure **release 1.3.1 prior to the refactoring**. It should provide a starting point for exploring the Chimera code.
+[[img/coarse_architecture.png]]
+
+This section gives an overview over the backend code and its package structure. It should provide a starting point for exploring the Chimera code.
 
 #### de.hpi.bpt.chimera.model
 This package provides the object structure for case models.
@@ -54,14 +56,6 @@ This package provides a REST interface for configuring E-Mail-Tasks (email addre
 ### Frontend
 Cases are executed via the frontend which shows an overview of enabled and running tasks.
 It is based on AngularJS. 
-
-## To-be Architecture
-Here we describe the target architecture of Chimera after the [[ongoing refactoring effort|Refactoring-Plan]].
-
-[[img/coarse_architecture.png]]
-
-### Package Structure
-**TODO: describe the package structure and include UML package diagram**
 
 ## Event Integration
 External events often influence and drive the execution of cases. Fragment models use BPMN events to express that an (external) event is expected (*catching* events) or produced by the case (*throwing* event). BPMN provides start, intermediate, boundary, and end events that can be of different types, e.g. message, signal, or timer events. The [Gryphon case modeler](https://github.com/bptlab/gryphon) uses catching message events to indicate that external events are expected. It allows to specify an *event query* in the [Esper](https://espertech.com/esper) processing language EPL as property of the model element that is registered with the event processing platform [Unicorn](https://bpt.hpi.uni-potsdam.de/UNICORN).
