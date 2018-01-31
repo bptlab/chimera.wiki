@@ -21,3 +21,5 @@ To ensure a uniform code style, developers have to observe certain style convent
 * Tag the commit `git tag -a v1.X.Y -m "Release 1.X.Y"`
 
 ## How to write Tests
+
+Here we describe how to create new tests for Chimera. The features that are currently tested (and the ones for which tests need to be written) are documented in FeaturesTested.
