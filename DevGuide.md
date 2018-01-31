@@ -22,4 +22,4 @@ To ensure a uniform code style, developers have to observe certain style convent
 
 ## How to write Tests
 
-Here we describe how to create new tests for Chimera. The features that are currently tested (and the ones for which tests need to be written) are documented in TestedFeatures.
+Here we describe how to create new tests for Chimera. The features that are currently tested (and the ones for which tests need to be written) are documented in [[TestedFeatures]].
