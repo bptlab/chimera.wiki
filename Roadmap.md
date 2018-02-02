@@ -3,7 +3,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ## Currently working on
 
-### Release 1.3 at ~end of April~
+### Release 1.3
 * **Goals**
   * easier development of Chimera by [refactoring the codebase](https://github.com/bptlab/chimera/wiki/Refactoring-Plan)
   * better usability
@@ -17,7 +17,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
   * usability test of the new UI
   * database package removed
 
-### Release 1.4 - **timeframe: **
+### Release 1.4 - timeframe: until April
 
 **Goals**: 
 * Demonstrate, test, and document features of Chimera
