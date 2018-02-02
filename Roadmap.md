@@ -17,23 +17,57 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
   * usability test of the new UI
   * database package removed
 
-### Release 1.4
+### Release 1.4 - **timeframe: **
 
-* Usecases for Chimera case engine derived from POIS exercises (which one can be solved using Chimera)
-* "How to" description and small video clips are added
-* Small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc.
-* One complex case model is described integrating all features, if possible
-* Extension possibilities are discussed, but only one event/task should be implemented using BPMN extension behavior
+**Goals**: 
+* Demonstrate, test, and document features of Chimera
+* Derive feature requirements from POIS and SMile
+* Implement some new features
 
-## Next major version 2.0
+**Features**
+* Usecases for Chimera case engine derived from POIS exercises and SMile usecases (which one can be solved using Chimera) with small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc. One complex case model is described integrating all features, if possible.
+* To improve the documentation a "How to" description and small video clips are added for each feature in the user guide
+* Support for fragment pre-conditions (#31)
+* Catching events can change existing data objects instead of always creating new ones (see #47)
+* Extend test coverage, see https://github.com/bptlab/chimera/wiki/TestedFeatures#features-to-test-in-future
 
-* Test usability of Chimera, and understandability of fCM
-* monitoring and visualization of the case state
-* new UI
-* support receiving (and sending) of messages / mails / RSS feeds, maybe implement in Unicorn and forward event?
+## Release 1.5 (new UI)
+
+**Goals**
+* Build a new, usable UI and/or a mobile app to enact cases
+
+**Features**
+* Requirements of case workers, *how would they want to work on their cases?*
+* UI is responsive, works on mobile devices
+* Connection to Unicorn is configurable via the UI (#33)
+* Display more information about data objects, esp. attribute values (#27, #28, #30)
+
+The main challenge of this release is to elicitate requirements and design the new UI accordingly. 
+
+## Release 1.6 
+
+**Goals**
+* Integrate file uploads and script tasks developed in EdCM seminar
+* Build new features that were identified relevant for SMile
+
+**Features**
+* File upload and access to uploaded files (implemented in EdCM branch)
+* Script tasks (implemented in EdCM branch)
+* Support concurrently running fragment instances (#32)
+* Display more information about fragments (#35, #36)
+
+## Chimera 2.0 - end of August
+
+This should be released at the BPM conference in Sept. 2018
+**Goal**
+* Make Chimera known in the community
+* Gather contributors
+* Test usability of the Chimera approach
 
 ## Mid-term goals
 * Events change / update data objects (continuous event streams)
+* monitoring and visualization of the case state
+* support receiving (and sending) of messages / mails / RSS feeds, maybe implement in Unicorn and forward event?
 * simulation: load profiles, bottlenecks, testing of cases, ...
 * generate an useful event log when executing cases (preliminary work exists), export, process mining?
 * inter-model consistency: between OLC and fragment models (conformance + coverage), fragment models and domain models
@@ -55,7 +89,6 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 * support for decisions and rules
 * more BPMN events (parallel, multiple, ...)
 * Business features: Create files, manipulate databases, integrate with other applications
-* mobile app to enact cases
 
 ## Archive of last releases
 
