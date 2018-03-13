@@ -28,6 +28,7 @@ Most features of Chimera are tested use case centered. This is especially true f
 
 Therefore most tests load a CaseModel from a XML file. This file provides a CaseModel which was created for testing a specific component. For example a simple CaseModel for testing ExclusiveGatewayInstances could look like this:
 ![Picture of the Gryphon view of a simple CaseModel for testing ExclusiveGateways.](https://raw.githubusercontent.com/wiki/bptlab/chimera/img/SimpleExclusiveGatewayInstanceTestCaseModel.png)
+
 That CaseModel is then exported as XML file and saved in an appropriate folder under src/test/resources (for example src/test/resources/execution/ExlcusiveGatewayInstanceControlFlowTest.xml). For creating and saving CaseModels as XML file you can use [Gryphon](https://bpt-lab.org/gryphon). Now you can write your test. Therefore go to src/test/java, choose an appropriate package/folder and create a .java file containing the test. This means create a class with methods containing the test code and annotate these methods. We are using junit for testing. So for example you can annotate one method as `@Before`(to set up everything) and one as `@Test`(the actual test). These 2 methods are also the core of the most of the already existing tests. In the method annotated with `@Before` the CaseModel is load and parsed from the XML file and a CaseExecutioner ist generated to get a "running" Case of the CaseModel. Therefore you can use the function of the CaseModelTestHelper. (see the example code below).
 `@Before`
 	`public void setup() {`
@@ -64,7 +65,7 @@ Sample code:
 `public class SimpleExclusiveGatewayInstanceTest {`
 
 	`CaseExecutioner caseExecutioner;`
-	`String filepath = "src/test/resources/execution/SimpleExclusiveGatewayCaseModel.json";`
+	`String filepath = \"src/test/resources/execution/SimpleExclusiveGatewayCaseModel.json\";`
 
 	`@Before`
 	`public void setup() {`
