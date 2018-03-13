@@ -24,21 +24,14 @@ To ensure a uniform code style, developers have to observe certain style convent
 
 Here we describe how to create new tests for Chimera. The features that are currently tested (and the ones for which tests need to be written) are documented in [[TestedFeatures]].
 
-Most features of Chimera are tested use case centered. This is especially true for all ControlNodes and ControlNodeInstances (for example there is a test for ExclusiveGatewayInstances). In simple terms, a CaseModel ist loaded, the Case is automatically executed and we check whether the result is correct.
+Most tests for Chimera are use case centered. This is especially helpful for testing ControlNodes and ControlNodeInstances (for example there is a test for ExclusiveGatewayInstances). In simple terms that means, a CaseModel ist loaded, the Case is automatically executed and we check whether the result is correct.
 
 Therefore most tests load a CaseModel from a XML file. This file provides a CaseModel which was created for testing a specific component. For example a simple CaseModel for testing ExclusiveGatewayInstances could look like this:
 ![Picture of the Gryphon view of a simple CaseModel for testing ExclusiveGateways.](https://raw.githubusercontent.com/wiki/bptlab/chimera/img/SimpleExclusiveGatewayInstanceTestCaseModel.png)
 
-That CaseModel is then exported as XML file and saved in an appropriate folder under src/test/resources (for example src/test/resources/execution/ExlcusiveGatewayInstanceControlFlowTest.xml). For creating and saving CaseModels as XML file you can use [Gryphon](https://bpt-lab.org/gryphon). Now you can write your test. Therefore go to src/test/java, choose an appropriate package/folder and create a .java file containing the test. This means create a class with methods containing the test code and annotate these methods. We are using junit for testing. So for example you can annotate one method as `@Before`(to set up everything) and one as `@Test`(the actual test). These 2 methods are also the core of the most of the already existing tests. In the method annotated with `@Before` the CaseModel is load and parsed from the XML file and a CaseExecutioner ist generated to get a "running" Case of the CaseModel. Therefore you can use the function of the CaseModelTestHelper. (see the example code below).
-```
-	@Before
-	public void setup() {
-		cm = CaseModelTestHelper.parseCaseModel(filepath);
-		caseExecutioner = new CaseExecutioner(cm, cm.getName());
-		caseExecutioner.startCase();
-	}
-```
-The actual test code is in the method annotated with `@Test`. Often it's helpful to execute some Activities in here and afterwards check whether the Case is in the expected state. For executing the CaseExecutionTestHelper is a good idea. It provides functions for easily getting ActivityInstances and EventInstances by name which then can be executed (in our example you could get the HumanActivty with the name "activty1" and execute it). During the test you can use assertions to verify the State of the Case (in our example you could assert that at the beginning both activity1 and activity2 should be in state READY). See the sample code below for a better understanding.
+That CaseModel is then exported as XML file and saved in an appropriate folder under src/test/resources (for example src/test/resources/execution/ExlcusiveGatewayInstanceControlFlowTest.xml). For creating and saving CaseModels as XML file you can use [Gryphon](https://bpt-lab.org/gryphon). Now you can write your test. Therefore go to src/test/java, choose an appropriate package/folder and create a .java file containing the test. This means create a class with methods containing the test code and annotate these methods. We are using junit for testing. So you can annotate methods which then are used for testing. Examples for method annotations are `@Before`(to set up everything) and `@Test`(the actual test). 2 methods annotated with annotations are also the core of most of the already existing tests. In the method annotated with `@Before` the CaseModel is load and parsed from the XML file and a CaseExecutioner is generated to get a "running" Case of the CaseModel. Therefore you can use the functions provided by the CaseModelTestHelper. (see the example code at the end).
+
+The actual test code is in the method annotated with `@Test`. Often it's helpful to execute some Activities in here and check whether the Case is in the expected state. For execution the CaseExecutionTestHelper is a helpful class. It provides functions for easily getting ActivityInstances and EventInstances by name which then can be executed (in our example you could get the activity with name "activty1" and execute it). During the test you can use assertions to verify the State of the Case (in our example you could assert that at the beginning both activity1 and activity2 should be in state READY). See the sample code below for a better understanding.
 
 
 Sample code:
@@ -94,3 +87,7 @@ public class SimpleExclusiveGatewayInstanceTest {
 	}
 }
 ```
+
+With Maven you can execute a test with the following command:
+mvn -Dtest=SimpleExclusiveGatewayInstanceTest test
+where "SimpleExclusiveGatewayInstanceTest" has to be replaced with the name of the class of the test.
