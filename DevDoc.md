@@ -45,6 +45,9 @@ This package handles the execution of cases. More information can be found on a 
 #### de.hpi.bpt.chimera.rest
 Defines the REST interface (created with [Jersey](https://jersey.java.net/)). The REST interface is documented with swagger. An interactive documentation is available in the deployed system at https://bpt-lab.org/ChimeraDev/swagger.
 
+* Case Model Deployment
+![](img/Successful_Case_Model_Deployment.png)
+
 #### de.hpi.bpt.chimera.history
 Provides classes and a REST interface for logging and retrieving the steps of the case execution. Chimera logs a)     state changes of activity instances, b) state changes of data objects, and c) value changes of data attributes (**TODO**: state changes of events). The log can be exported in XES data format.
 
