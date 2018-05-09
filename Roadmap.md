@@ -3,20 +3,6 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ## Currently working on
 
-### Release 1.3
-* **Goals**
-  * easier development of Chimera by [refactoring the codebase](https://github.com/bptlab/chimera/wiki/Refactoring-Plan)
-  * better usability
-  * make execution of cases faster
-* **Features**
-  * slightly adapted UI 
-  * use a persistence framework
-  * clean, up-to-date documentation in one place
-  * demo cases for main features
-* **Metrics**
-  * usability test of the new UI
-  * database package removed
-
 ### Release 1.4 - timeframe: until April
 
 **Goals**: 
@@ -101,3 +87,18 @@ This should be released at the BPM conference in Sept. 2018
   * refactoring
 * **Metrics**
     How can we measure if goals are reached? 
+
+### Release 1.3 released in April 2018
+
+* **Goals**
+  * easier development of Chimera by [refactoring the codebase](https://github.com/bptlab/chimera/wiki/Refactoring-Plan)
+  * better usability
+  * make execution of cases faster
+* **Features**
+  * slightly adapted UI 
+  * use a persistence framework
+  * clean, up-to-date documentation in one place
+  * demo cases for main features
+* **Metrics**
+  * usability test of the new UI
+  * database package removed
