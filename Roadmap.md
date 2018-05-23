@@ -17,7 +17,38 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 * Catching events can change existing data objects instead of always creating new ones (see #47)
 * Extend test coverage, see https://github.com/bptlab/chimera/wiki/TestedFeatures#features-to-test-in-future
 
-## Release 1.5 (new UI)
+## Release 1.5 User Management
+
+**Goals**
+* Support user management (to which extent?)
+We distinguish *system roles* and *application roles*. The former refer to *rights* related to the Chimera system, like creating new users.
+while the latter deal with rights regarding a specific business scenario / case model. 
+Case models belong to *organizations*, which can be viewed by members of the organization.
+Conceptually, each organization run its own Chimera instance.  belong to one organization? 
+
+**Features**
+* create new users and groups
+* assign users to groups
+* assign case models to users / groups
+* users can log in and out
+* users only see those case models that are assigned to them / their group
+* rights
+    - view case model
+    - start case
+    - view case
+    - execute activities
+
+**Open Questions**
+* are user and groups modeled in Grypon or Chimera?
+* if Chimera: is this configured similar to email tasks? 
+* does Gryphon need to know about users and groups?
+* what are the roles? Admin, ...
+* who can start cases? What about cases triggered by external events?
+* who can see cases?
+* can users claim a case?
+
+
+## Release 1.6 (new UI)
 
 **Goals**
 * Build a new, usable UI and/or a mobile app to enact cases
