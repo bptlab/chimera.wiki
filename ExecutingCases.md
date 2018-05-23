@@ -23,9 +23,19 @@ Case are instantiated either via the Frontend (by clicking on the "Start Case" b
 
 1. A new case object and its appropriate case executioner is created
 1. Initial data objects are created when the case is started via a case start trigger
-1. (*TODO*: Fragment preconditions are checked)
-1. (*TODO*: Fragments with fulfilled preconditions are instantiated)
+1. Fragment instances for each fragment are created in state `init`
+1. Instances for activities and events are created in state `init`
+1. Data pre-conditions of each fragment instance are checked (case start trigger can produce DOs)
+1. If fragment pre-conditions is fulfilled the state of the fragment instance is changed to `enabled`
 1. The `StartEvent` is instantiated and its control flow is enabled
+1. check the first control node after start event for fragment instances in state `enabled`
+    1. activity instance
+        - check data pre-conditions (input set)
+        - if fulfilled: change state of activity instance to `enabled`
+        - `enabled` activity instances are displayed in frontend, can be started by user. **Automatic tasks do not begin automatically, if they are the first control node!** 
+    1. event instance
+        - message receive event: register event query (**is there a state for event instances?**)
+    1. gateway instance: enable following control nodes according to type of gateway 
 
 ## DataManager
 
