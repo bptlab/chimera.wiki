@@ -22,7 +22,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 **Goals**
 * Support basic user management functionality
 
-The central notions of our user management sub-system are *user*, *member*, *organization*, *(organizational) role*. Users can be members of an organization and hold several organizational roles. Users can create organizations, the creating user has the *(system role) owner*. An owner can define the organizational roles, add users to the organization (who then become members of that organization), and assign org. roles to members. Furthermore, users can have the *(system role) admin*, that allows to manage the Chimera system.
+The central notions of our user management sub-system are *user*, *organization*, *owner*, *member*, *(organizational) role*, and *system role*. Users can be members of an organization and hold several organizational roles. Users can create organizations, the creating user has the *(system role) owner*. An owner can define the organizational roles, add users to the organization (who then become members of that organization), and assign org. roles to members. Furthermore, users can have the *(system role) admin*, that allows to manage the Chimera system.
 
 Case models belong to *organizations*, which can be viewed by members of the organization.
 Conceptually, each organization will run its own Chimera instance. 
