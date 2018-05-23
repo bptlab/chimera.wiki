@@ -20,11 +20,12 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 ## Release 1.5 User Management
 
 **Goals**
-* Support user management (to which extent?)
-We distinguish *system roles* and *application roles*. The former refer to *rights* related to the Chimera system, like creating new users.
-while the latter deal with rights regarding a specific business scenario / case model. 
+* Support basic user management functionality
+
+The central notions of our user management sub-system are *user*, *member*, *organization*, *(organizational) role*. Users can be members of an organization and hold several organizational roles. Users can create organizations, the creating user has the *(system role) owner*. An owner can define the organizational roles, add users to the organization (who then become members of that organization), and assign org. roles to members. Furthermore, users can have the *(system role) admin*, that allows to manage the Chimera system.
+
 Case models belong to *organizations*, which can be viewed by members of the organization.
-Conceptually, each organization run its own Chimera instance.  belong to one organization? 
+Conceptually, each organization will run its own Chimera instance. 
 
 **Features**
 * create new users and groups
