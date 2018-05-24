@@ -105,6 +105,7 @@ This should be released at the BPM conference in Sept. 2018
 * Deployment to a cloud environment, e.g. OpenStack, using Docker (Bosch)
         related to scalability concerns
 * generalization into an event component and a case management component that offer services and are used in a larger context (Bosch)
+* manual tasks inside an activity. Can be executed in any order in a check list style. warn, when ending enclosing activity and open tasks remained
 * support for decisions and rules
 * more BPMN events (parallel, multiple, ...)
 * Business features: Create files, manipulate databases, integrate with other applications
