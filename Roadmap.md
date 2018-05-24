@@ -62,7 +62,7 @@ Conceptually, each organization will run its own Chimera instance.
 
 The main challenge of this release is to elicitate requirements and design the new UI accordingly. 
 
-## Release 1.6 
+## Release 1.7 
 
 **Goals**
 * Integrate file uploads and script tasks developed in EdCM seminar
@@ -83,6 +83,8 @@ This should be released at the BPM conference in Sept. 2018
 * Test usability of the Chimera approach
 
 ## Mid-term goals
+* Which DO should be used to evaluate arc expressions, and to replace variables in email templates and JsonPath? This requires to introduce **bindings of DOs to fragment instances.**
+* Create DOs during case instantiation, using default values or a form (case start triggers already allow to do this when cases are instantiated by external events)
 * Events change / update data objects (continuous event streams)
 * monitoring and visualization of the case state
 * support receiving (and sending) of messages / mails / RSS feeds, maybe implement in Unicorn and forward event?
@@ -94,7 +96,6 @@ This should be released at the BPM conference in Sept. 2018
     * see model visualization story in backend
     * visualize waiting for events
 * Support for binding: When multiple data objects are available that satisfy the data preconditions of an activity the user has to select a binding. The worklist could display multiple bindings: review paper (Peter's paper), review paper (Mary's paper), etc.
-* Default values for case instantiation (or starting with event data)
 * Multiple Data objects
     * modeling of list attributes
     * form generation for list attributes
