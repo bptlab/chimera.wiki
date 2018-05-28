@@ -21,7 +21,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 **Goals**
 * Support basic user management functionality
-* See the description in #9
+* See the description in [#9](https://github.com/bptlab/chimera/issues/9)
 
 **Features**
 * creation of user accounts
