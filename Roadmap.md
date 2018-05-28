@@ -21,37 +21,13 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 **Goals**
 * Support basic user management functionality
-
-The central notions of our user management sub-system are *user*, *organization*, *(organizational) role*, and *system role* (*owner*, *member*, *admin*). Users can be members of an organization and hold several organizational roles. Users can create organizations, the creating user has the *(system role) owner*. An owner can define the organizational roles, add users to the organization (who then become members of that organization), and assign org. roles to members. Furthermore, users can have the *(system role) admin*, that allows to manage the Chimera system.
-
-Case models belong to organizations. The owner of an organization can specify roles which members need to have in order to view the case model and start cases. The default role necessary for this is *member*, i.e. all members can view the case models of the organization and start cases. The member who created a case becomes the *case owner* of that case. Case owners can invite other members to participate in a case. All *case participants* can work on a case.
-
-Modeling roles that can execute certain activities and checking this during execution **is not part of this milestone.** Therefore, the organizational roles might not be necessary at the moment.
+* See the description in #9
 
 **Features**
-* create new users, every user is a member of a default organization
-* users can log in and out
-* create organizations (user)
-* create organizational roles (organization owner)
-* assign users to organization, they become members (organization owner)
-* assign organizational roles to members (organization owner)
-* assign case models to organizations
-* specify which roles can view case model / start cases
-* members only see those case models that their role allows
-* members can only access the cases they own or that have been shared with them
-* invite members to a case (case owner) 
-* case knows the members who can access it
-* rights
-    - view case model
-    - start case
-    - view case
-    - execute activities
-
-**Open Questions**
-* are user and groups modeled in Grypon or Chimera?
-* if Chimera: is this configured similar to email tasks? 
-* if Chimera: does Gryphon need to know about users and groups?
-* Who owns cases triggered by external events?
+* creation of user accounts
+* login and logout capability
+* creation and management of organizations
+* influence of user role on view (only show some case models)
 
 ## Release 1.6 (new UI)
 
