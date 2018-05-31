@@ -15,7 +15,9 @@ This view shows information about a single case.
 It is separated into the parts **case history**, **current activities**, and **case future**.
 
 ### activity view
+This view displays information about an activity and offers buttons to terminate or cancel it.
 
-### organization view, manage users and roles
+### organization view
+This view allows to manage users and roles
 
 
