@@ -1,6 +1,6 @@
 ### Local Deyploment with Maven
 
-Chimera is **configured by properties** in the file `config.properties` in the main folder. Most importantly it specifies the credentials for your database. This file is copied by maven from `src/main/resources/config_template.properties` if it does not exist in the main folder. This will happen for the first build, and whenever the file is deleted. While copying, maven also applies _filtering_, i.e. it replaces variables, e.g. `${db.schema}` by their values, which are either provided as command line parameter to maven (`-Ddb.schema=chimeradb`) or default values taken from the pom.xml.
+Chimera is **configured by properties** in the file `config.properties` in the main folder. It specifies the credentials for your database, the URL of the event processing platform to use, your email server credentials, and some more. This file is copied by maven from `src/main/resources/config_template.properties` if it does not exist in the main folder. This will happen for the first build, and whenever the file is deleted. While copying, maven also applies _filtering_, i.e. it replaces variables, e.g. `${db.schema}` by their values, which are either provided as command line parameter to maven (`-Ddb.schema=chimeradb`) or default values taken from the pom.xml.
 **Configuration happens during build time: the (adapted) config file is packaged into the war file. Therefore, a changed configuration requires to re-built and re-deploy the Chimera engine.**
 
 
@@ -54,4 +54,15 @@ You can read more about build profiles here:
 Jenkins manages a settings file that can be used in maven builds. This file contains credentials and the deploy path for tomcat.
 
 ### Deployment with Docker
-**Todo**
+The `dev` branch is automatically build by Jenkins and deployed to a docker container accesible at https://bpt-lab.org/chimera-dev. The Chimera instance is configured using the file `config.properties.tpl`. Because the property values heavily depend on the URL and path to which Chimera is deployed, the `config.properties.tpl` uses environment variables (e.g. `$UNICORN_URL`). These environement variables are set when deploying the image.
+
+The `Dockerfile` builds an image based on tomcat7 and copies the required resources (e.g. the `Chimera.war`, `config.properties.tpl`, etc.). The `CMD` command at the end of `Dockerfile` specifies that the [`docker_deploy.sh`](https://github.com/bptlab/chimera/blob/dev/docker_deploy.sh) script is executed, **when the image is run**. Not at build time, but rather when executing `docker run bptlab/chimera:dev` to start a container. This script replaces the environment variables with their values, that have to be provided to `docker run`. Therefore, the full command used to run the image is:
+```
+docker run -d --name 'chimera-dev' 
+              -e CHIMERA_URL=https://bpt-lab.org -e CHIMERA_DEPLOY_NAME=/chimera-dev 
+              -e CHIMERA_DB_NAME=Chimera_DB -e CHIMERA_DB_USERNAME=chimera -e CHIMERA_DB_PASSWORD=mySecret 
+              -e CHIMERA_DB_HOST=mysql -e CHIMERA_DB_PORT=3306 
+              -e UNICORN_URL=https://bpt-lab.org -e UNICORN_DEPLOY_PATH=/UnicornDev 
+bptlab/chimera:dev
+```
+The `docker_deploy.sh` script in the image now knows the values of the environment variables and configures `config.properties` as well as `persistence.xml` correctly.
