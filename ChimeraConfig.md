@@ -1,3 +1,5 @@
+### Local Deyploment with Maven
+
 Chimera is **configured by properties** in the file `config.properties` in the main folder. Most importantly it specifies the credentials for your database. This file is copied by maven from `src/main/resources/config_template.properties` if it does not exist in the main folder. This will happen for the first build, and whenever the file is deleted. While copying, maven also applies _filtering_, i.e. it replaces variables, e.g. `${db.schema}` by their values, which are either provided as command line parameter to maven (`-Ddb.schema=chimeradb`) or default values taken from the pom.xml.
 **Configuration happens during build time: the (adapted) config file is packaged into the war file. Therefore, a changed configuration requires to re-built and re-deploy the Chimera engine.**
 
@@ -51,3 +53,5 @@ You can read more about build profiles here:
 #### Jenkins' Maven settings
 Jenkins manages a settings file that can be used in maven builds. This file contains credentials and the deploy path for tomcat.
 
+### Deployment with Docker
+**Todo**
