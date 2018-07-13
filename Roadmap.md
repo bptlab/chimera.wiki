@@ -62,7 +62,8 @@ This should be released at the BPM conference in Sept. 2018
 * Gather contributors
 * Test usability of the Chimera approach
 
-## Mid-term goals
+## Mid-term goals (to be assigned to milestones)
+* Personal space for users to test case models without deploying them to an organization
 * Which DO should be used to evaluate arc expressions, and to replace variables in email templates and JsonPath? This requires to introduce **bindings of DOs to fragment instances.**
 * Create DOs during case instantiation, using default values or a form (case start triggers already allow to do this when cases are instantiated by external events)
 * Events change / update data objects (continuous event streams)
