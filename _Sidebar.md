@@ -3,9 +3,13 @@
 * [Vision](ProductVision)
 * [Roadmap](Roadmap)
 * [Development Guides](DevGuide)
-   * blub
+   * Configuring IDE
+   * GitHub Tips & Tricks
+   * Testing Guidelines
 * [Developer Documentation](DevDoc)
    * [Architecture](Architecture)
-   * [Chimera UI](Chimera-UI)
+   * [Executing Cases](ExecutingCases)
+   * [Chimera API](Chimera-API-v3)
    * [Event Integration](Event-Integration)
+   * [Chimera UI (WIP)](Chimera-UI)
    * [Build & Deployment](Build-and-deployment-process)
