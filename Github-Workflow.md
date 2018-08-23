@@ -1,10 +1,10 @@
 # Github Workflow
 This page explains the development workflow that the project follows.
 
-## Working with branches
+## Creating new features
 Chimera employs two permanent branches `master` and `dev`, as well as feature branches.
 
-### Starting a new feature
+### Start work on a new feature
 To work on a feature, contributors should create a feature branch named something like `42_enhance-flux-compensator`, i.e. the number of the github issue followed by an underscore and a short summary what the issue is about. Bugfixes that can be done in a short amount of time (< 2h) can be directly committed into the `dev` branch. For lager bugfixes please create also a new branch.
 
 ### Rebasing your work
