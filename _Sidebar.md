@@ -2,11 +2,11 @@
 * [Home](Home)
 * [Vision](ProductVision)
 * [Roadmap](Roadmap)
-* [Development Guides](DevGuide)
-   * Configuring IDE
-   * GitHub Tips & Tricks
-   * Testing Guidelines
-* [Developer Documentation](DevDoc)
+* [**Development Guides**](DevGuide)
+   * [Configuring your IDE](ide-configuration)
+   * [Development Process](github-workflow)
+   * [Testing Guidelines](testing-chimera)
+* [**Developer Documentation**](DevDoc)
    * [Architecture](Architecture)
    * [Executing Cases](ExecutingCases)
    * [Chimera API](Chimera-API-v3)
