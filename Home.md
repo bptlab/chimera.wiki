@@ -8,8 +8,8 @@ The [**product vision**](ProductVision) page outlines the vision behind the Chim
 
 The further development of Chimera is managed on the [**roadmap**](Roadmap) page. It lists the upcoming milestones and which features are planned for implementation.
 
-## [Development Guide](DevGuide)
-This part of the wiki provides several guidelines for developers, which you should be aware of, when contributing to the Chimera project.
+## Development Guide
+The [**development guide**](DevGuide) part of the wiki provides several guidelines for developers, which you should be aware of, when contributing to the Chimera project.
 - The [**IDE configuration page**](IDE-Configuration) page describes how to configure your IDE to use the correct code formatting and to connect to Sonarqube, which displays checks the code for potential bugs and code smells. **Please make sure, that your IDE is configured according to our policy**, before you start coding.
 - The [**development process**](Github-Workflow) page explains how to use feature branches and pull requests, how to write useful commit messages and github issues, and how to release new versions of Chimera. **Please check this resource, before you commit to Chimera.**
 - The [**testing page**](Testing-Chimera) page provides information on writing tests and the usage of the test database.
