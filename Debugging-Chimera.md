@@ -19,8 +19,7 @@ Tomcat also produces several logs of its own. The most interesting one is `catal
 > :bulb: To check for errors that occur at startup of Tomcat, you should first shutdown Tomcat, start `tail -f catalina.out`, which will display changes to the log file on your console, and then startup Tomcat again.
 
 #### Accessing logs in the Docker container
-If you deployed Chimera to a Docker container you need to use the `docker exec` command to open a console inside the container. From there you can navigate to the `logs` folder of Tomcat and access the logs.
-
+If you deployed Chimera to a Docker container you need to use the `docker exec -i -t <container_id> bash` command to open a console inside the container. From there you can navigate to the `logs` folder of Tomcat and access the logs.
 
 ## Debugging with the IDE
 Most IDEs offer a way to run software in a *debug mode* which allows to define breakpoints and inspect the objects. When the execution reaches a breakpoint, execution stops and the IDE will show a special view, which allows to step through the code line by line and inspect the objects. This is the best way to debug, but it requires some configuration of your IDE.
