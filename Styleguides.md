@@ -10,7 +10,7 @@ A commit messages should have a **summary line** (think of a title), which
 - is capitalized like a title,
 - is written in imperative tone, present tense.
 
-The summary line should be followed by a **blank line** and a longer **description of the changes**, which should address the following three questions
+The summary line should be followed by a **blank line** and a longer **description of the changes**, which should address the following three questions:
 - why is the change necessary?
 - how does the commit solve the problem?
 - what effects does the change have?
