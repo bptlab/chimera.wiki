@@ -16,7 +16,7 @@ The [**development guide**](DevGuide) part of the wiki provides several guidelin
 - The [**troubleshooting**](Troubleshooting) guide lists common errors and problems with Chimera and helps solving them. **Please consult this guide before submitting a bug report.**
 - The [**debugging**](Debugging-Chimera) guide explains how to find and (hopefully) fix bugs.
 
-**TODO:** What additional guides would be helpful for you?
+> If you have suggestions for additional guides that would be helpful to you or think that some guidelines need extension,  please add a comment in issue #157
 
 ## Developer Documentation
 The [**developer documentation**](DevDoc) part of the wiki explains the architecture, components, and main features of Chimera in detail. It also explains the basic concepts of fragment-based case management, the process modeling approach on which Chimera is based.
@@ -30,9 +30,9 @@ The [**developer documentation**](DevDoc) part of the wiki explains the architec
 - The [**Chimera configuration**](ChimeraConfig) page details the configuration options of Chimera and how you can adapt them both locally, as well as in a deployed instance.
 - The [**Build &amp; Deployment**](Build-and-deployment-process) page explains the process that is automatically triggered every time a commit is pushed into the `dev` or `master` branch that results in a new instance being deployed on our servers.
 
-**TODO: What other aspects should be explained here?**
-
 The generated Javadoc files can be found at [https://bpt-lab.org/ChimeraDocs](https://bpt-lab.org/ChimeraDocs)
+
+> If you have suggestions on additional aspects of Chimera that need documentation or think the existing documentation needs to be improved, please comment in issue #157
 
 ## Publicly available Chimera instances
 We host several instances of the Chimera case engine on our servers for you to try out, before installing it locally on your machine.
