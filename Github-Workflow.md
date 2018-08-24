@@ -23,7 +23,7 @@ When you are finished with the feature or bugfix you should follow the following
 1. ask another contributor for a review.
 1. (optional) integrate the changes suggested by the review by committing into your branch.
 1. merge the pull request using the "squash and merge" option, this will take all of your commits and squash them into a single commit, which helps to keep the history clean (One feature, one commit).
-1. now is the time to write a helpful commit message, *do not just commit all of the individual commit messages* that github shows you. Instead, rewrite them following the commit message guidelines.
+1. now is the time to write a helpful commit message, *do not just commit all of the individual commit messages* that github shows you. Instead, rewrite them following the [commit message guidelines](Styleguides#writing-good-commit-messages).
 1. close the issue for the feature simply by adding a comment "Closes #42" or "Fixes #99".
 1. delete the feature branch after the successful merge. 
 
