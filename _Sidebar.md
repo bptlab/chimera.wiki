@@ -5,6 +5,7 @@
 * [**Development Guides**](DevGuide)
    * [Configuring your IDE](IDE-Configuration)
    * [Development Process](Github-Workflow)
+   * [Styleguides](Styleguides)
    * [Testing Guidelines](Testing-Chimera)
    * [Troubleshooting](Troubleshooting)
    * [Debugging Guide](Debugging-Chimera)
