@@ -11,4 +11,6 @@ This page links to guidelines that you should follow when contributing the Chime
 
 [**Debugging Chimera**](Debugging-Chimera) - this guide explains how to find and (hopefully) fix bugs.
 
+[**Styleguides**](Styleguides) - this page explains the style that the Chimera project uses for the source code, commit messages, and Github issues. **Please stick to the style when contributing to Chimera.**
+
 
