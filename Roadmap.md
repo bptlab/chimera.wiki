@@ -3,20 +3,6 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ## Currently working on
 
-### Release 1.4 - timeframe: until April
-
-**Goals**: 
-* Demonstrate, test, and document features of Chimera
-* Derive feature requirements from POIS and SMile
-* Implement some new features
-
-**Features**
-* Usecases for Chimera case engine derived from POIS exercises and SMile usecases (which one can be solved using Chimera) with small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc. One complex case model is described integrating all features, if possible.
-* To improve the documentation a "How to" description and small video clips are added for each feature in the user guide
-* Support for fragment pre-conditions (#31)
-* Catching events can change existing data objects instead of always creating new ones (see #47)
-* Extend test coverage, see https://github.com/bptlab/chimera/wiki/TestedFeatures#features-to-test-in-future
-
 ## Release 1.5 User Management
 
 **Goals**
@@ -117,3 +103,18 @@ This should be released at the BPM conference in Sept. 2018
 * **Metrics**
   * usability test of the new UI
   * database package removed
+
+### Release 1.4 - timeframe: until April
+
+**Goals**: 
+* Demonstrate, test, and document features of Chimera
+* Derive feature requirements from POIS and SMile
+* Implement some new features
+
+**Features**
+* Usecases for Chimera case engine derived from POIS exercises and SMile usecases (which one can be solved using Chimera) with small demo models are available for features like events, gateways, service/user tasks, sensors as event source etc. One complex case model is described integrating all features, if possible.
+* To improve the documentation a "How to" description and small video clips are added for each feature in the user guide
+* Support for fragment pre-conditions (#31)
+* Catching events can change existing data objects instead of always creating new ones (see #47)
+* Extend test coverage, see https://github.com/bptlab/chimera/wiki/TestedFeatures#features-to-test-in-future
+
