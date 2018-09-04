@@ -1,3 +1,8 @@
+# How Tests are Executed
+Chimera uses a second "clean" database schema for testing which has to be created and configured in the _properties.config_ file. This schema is dropped and recreated before all tests are run (not before every single test!).
+For more information see the associated wiki page.
+
+
 # How to write Tests
 
 Here we describe how to create new tests for Chimera. The features that are currently tested (and the ones for which tests need to be written) are documented in [[TestedFeatures]].
