@@ -1,6 +1,6 @@
 # How the Test Database Works
 
-##The Second Schema for Testing
+##A Second Database Schema for Testing
 It is important to know that Chimera uses a separate database schema for testing. So please create a second schema for testing in your database and specify its URL in the `MySQL.test.url` property of the properties.config file. Every time when maven run tests this schema will be deleted and recreated. Afterward, every database access in the tests will be done against this schema. So make sure that every data you need during your tests is written into the database (e.g. by overwriting the `setup()` method).
 
 
