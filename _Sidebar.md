@@ -18,6 +18,6 @@
    * [Chimera UI (WIP)](Chimera-UI)
    * [Configuration](ChimeraConfig)
    * [Build & Deployment](Build-and-deployment-process)
-   * [How the Test Database Works]
+   * [How the Test Database Works](How the Test Database Works)
 
 
