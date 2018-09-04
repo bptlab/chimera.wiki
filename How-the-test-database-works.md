@@ -1,10 +1,10 @@
-# How the test database works
+# How the Test Database Works
 
-## Second database for testing
+##The Second Schema for Testing
 It is important to know that Chimera uses a separate database schema for testing. So please create a second schema for testing in your database and specify its URL in the `MySQL.test.url` property of the properties.config file. Every time when maven run tests this schema will be deleted and recreated. Afterward, every database access in the tests will be done against this schema. So make sure that every data you need during your tests is written into the database (e.g. by overwriting the `setup()` method).
 
 
-## What under the hood happens
+## What Under the Hood Happens
 This process is not relevant for development in the first place but becomes relevant when e.g. trying to understand and modify the maven build process of chimera or when problems with the test database occur.
 
 First of all there exist 2 slightly different persistence files under _src/main/resources/META-INF_. These are _persistence.xml_ for normal deployment and _persistenceTest.xml_ for testing. The only difference between these two is, that _persistenceTest.xml_ uses another database schema as well as `drop-and-create-tables` for DDL-generation (so all old data is deleted before all tests are started).
