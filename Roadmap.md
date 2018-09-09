@@ -17,14 +17,15 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ## Release 1.6 (new UI)
 
-**Goals**
+**Goals** (see epic #4 for details)
 * Build a new, usable UI and/or a mobile app to enact cases
 
 **Features**
 * Requirements of case workers, *how would they want to work on their cases?*
 * UI is responsive, works on mobile devices
-* Connection to Unicorn is configurable via the UI (#33)
 * Display more information about data objects, esp. attribute values (#27, #28, #30)
+* Support for login / logout and selecting organizations
+* New UI is described in the wiki on page [[Chimera-UI]]
 
 The main challenge of this release is to elicitate requirements and design the new UI accordingly. 
 
