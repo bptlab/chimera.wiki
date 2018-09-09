@@ -19,6 +19,7 @@
    * [Configuration](ChimeraConfig)
    * [Build & Deployment](Build-and-deployment-process)
    * [How the Test Database Works](How-the-Test-Database-Works)
+   * [Database Schema Versions](Database-Schema-Versions)
 
 
 
