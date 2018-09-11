@@ -12,7 +12,7 @@ This page documents version 3 of the API, which is introduced in release 1.5 and
 
 ## OpenAPI 
 To automatically generate the API documentation openAPI uses annotations in the source code.
-**TODO:** Link to documentation of openAPI
+The generated API documentation is deployed with the Chimera instance to the endpoint `/swagger`, e.g. `https://bpt-lab.org/chimera-dev/swagger`.
 
 ## API design principles
 
