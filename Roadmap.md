@@ -6,7 +6,7 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 ## Release 1.5 User Management
 
 **Goals**
-* Support basic user management functionality
+* Support basic user management functionality in the backend
 * See the description in [#9](https://github.com/bptlab/chimera/issues/9)
 
 **Features**
@@ -22,10 +22,13 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 **Features**
 * Requirements of case workers, *how would they want to work on their cases?*
-* UI is responsive, works on mobile devices
 * Display more information about data objects, esp. attribute values (#27, #28, #30)
 * Support for login / logout and selecting organizations
+* Modeling of organizations and roles in UI
 * New UI is described in the wiki on page [[Chimera-UI]]
+
+**Non-functional Requirements**
+* UI is responsive, works on mobile devices
 
 The main challenge of this release is to elicitate requirements and design the new UI accordingly. 
 
@@ -41,9 +44,9 @@ The main challenge of this release is to elicitate requirements and design the n
 * Support concurrently running fragment instances (#32)
 * Display more information about fragments (#35, #36)
 
-## Chimera 2.0 - end of August
+## Chimera 2.0 
 
-This should be released at the BPM conference in Sept. 2018
+~This should be released at the BPM conference in Sept. 2018~
 **Goal**
 * Make Chimera known in the community
 * Gather contributors
