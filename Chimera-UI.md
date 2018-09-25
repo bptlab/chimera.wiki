@@ -21,6 +21,8 @@ The *navigation breadcrumb component* has the following parts, which are clickab
 - case
 - activity / data object
 
+[[img/ChimeraUI_breadcrump.png]]
+
 ##### Avatar / Login Component
 The *avatar component* displays the avatar of a user who is logged in. Next to the avatar the username is displayed with the current organization displayed below. This component allows users to **log-out** and **switch their current organization**, as well as to access their **profile page**. 
 
@@ -41,6 +43,7 @@ Furthermore, this view offers a button to create a new organization.
 ### Organization View
 This view contains the *organization name* (which can be edited by authorized users) and a description.
 Underneath, it has 3 tabs for managing *case models* (default tab), *members*, and *roles* of the organization.
+[[img/ChimeraUI_OrganizationView_small.png]]
 
 #### Case Model Tab (case model overview)
 This view lists all the case models belonging to this organization in a table with the columns *case model name*, *date of creation*, and *number of cases*.
@@ -62,6 +65,8 @@ Above the list is a button to create new roles.
 ### Case Model View
 This view displays information about a single case model. 
 Part of this view is the **cases sub-view**, which is a list of all running cases for the current case model. 
+
+[[img/ChimeraUI_CaseModelView.png]]
 
 #### Case List
 The case list is a *sortable* and *filterable* table with the columns "start date", participants, state.
