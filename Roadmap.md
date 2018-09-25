@@ -3,18 +3,6 @@ The Chimera project loosely follows Roman Pichler's [GO product roadmap](http://
 
 ## Currently working on
 
-## Release 1.5 User Management
-
-**Goals**
-* Support basic user management functionality in the backend
-* See the description in [#9](https://github.com/bptlab/chimera/issues/9)
-
-**Features**
-* creation of user accounts
-* login and logout capability
-* creation and management of organizations
-* influence of user role on view (only show some case models)
-
 ## Release 1.6 (new UI)
 
 **Goals** (see epic #4 for details)
@@ -122,3 +110,14 @@ The main challenge of this release is to elicitate requirements and design the n
 * Catching events can change existing data objects instead of always creating new ones (see #47)
 * Extend test coverage, see https://github.com/bptlab/chimera/wiki/TestedFeatures#features-to-test-in-future
 
+## Release 1.5 User Management
+
+**Goals**
+* Support basic user management functionality in the backend
+* See the description in [#9](https://github.com/bptlab/chimera/issues/9)
+
+**Features**
+* creation of user accounts
+* login and logout capability
+* creation and management of organizations
+* influence of user role on view (only show some case models)
