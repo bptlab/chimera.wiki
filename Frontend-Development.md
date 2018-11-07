@@ -1,8 +1,8 @@
 The pages describes how to efficiently develop the Chimera frontend.
 
-* Chimera should be already running
-* In addition to the environment you need to have to develop at the Chimera backend you also need to have [Node.js](https://nodejs.org/en/) installed
-* The frontend uses [React](https://reactjs.org/)
+* Chimera should be already executable.
+* In addition to the environment you need to have to develop at the Chimera backend you also need to have [Node.js](https://nodejs.org/en/) installed.
+* The frontend uses [React](https://reactjs.org/) and REST to call the backend.
 
 There are two ways to develop at the frontend.
 
@@ -24,3 +24,4 @@ Since there you want two review changes in the frontend immediately you might wa
     - `localhost:3000/Chimera` (default port) deployed by Nodejs reflects the frontend changes **live**
   * Your browser might decline Cross-Origin Resource Sharing (CROS) and `localhost:3000` will not be allowed to make requests to `localhost:8080`. To resolve this run your web browser with reduced security and work with `localhost:3000` in this browser.
   * As for Chrome you run the command `chrome.exe --disable-web-security --user-data-dir="C:/Chrome dev session"`
+  * If you are making changes to the backend you need to redeploy the `war` in Tomcat.
